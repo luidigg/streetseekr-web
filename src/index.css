@@ -11,3 +11,20 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+.login-container {
+  display: flex;
+}
+
+.background-image {
+  width: 70%; /* Ajuste o tamanho da imagem conforme necessário */
+}
+
+.login-box {
+  background-color: black;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; /* Centralize verticalmente */
+  width: 50%; /* Use a outra metade da largura */
+}
