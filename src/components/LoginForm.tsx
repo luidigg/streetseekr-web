@@ -10,20 +10,20 @@ const paperStyle = {
   display: 'flex',
   flexDirection: 'column',
   gap: '1rem',
-  color: 'orange',
+  color: '#FF9820',
   background: 'transparent',
 };
 
 const inputStyle = {
   borderRadius: 4,
-  color: 'orange',
+  color: '#FF9820',
   background: 'white',
   '& .MuiOutlinedInput-root': {
     '& fieldset': {
       borderColor: 'transparent', // Altere a cor da borda do campo de texto
     },
     '&:hover fieldset': {
-      borderColor: 'orange', // Altere a cor da borda em hover
+      borderColor: '#FF9820', // Altere a cor da borda em hover
     },
     '&.Mui-focused fieldset': {
       borderColor: 'transparent', // Cor da borda quando em foco
@@ -34,28 +34,40 @@ const inputStyle = {
 const entrarTxt = {
   textAlign: 'center',
   fontSize: '2rem', // Tamanho da fonte
-  color: 'orange',
+  color: '#FF9820',
+  fontWeight: 700,
 };
 
+const linkCreateAccount = {
+  color:'#FF9820', 
+}
+
 const buttonStyle = {
-  background: 'orange',
-  color: 'white',
+  background: '#FF9820',
+  border: '1px solid #FF9820',
+  marginTop: '15px',
+  color: 'black',
   borderRadius: 4,
+  '&:hover': {
+    background: '#000', // Cor do hover
+    border: '1px solid #FF9820',
+    color: '#FF9820'
+  },
 };
 
 const LoginPanel: React.FC = () => {
   return (
     <Container maxWidth="xs">
-      <Paper elevation={3} sx={paperStyle}>
+      <Paper elevation={0} sx={paperStyle}>
         <Typography variant="h3" sx={entrarTxt}>Entrar</Typography>
         <form>
-          <TextField label="E-mail" variant="filled" margin="normal" fullWidth required sx={inputStyle} />
-          <TextField label="Senha" variant="filled" margin="normal" type="password" fullWidth required sx={inputStyle} />
+          <TextField label="E-mail" variant="filled" margin="normal" InputProps={{ disableUnderline: true }} fullWidth required sx={inputStyle} />
+          <TextField label="Senha" variant="filled" margin="normal" type="password" InputProps={{ disableUnderline: true }} fullWidth required sx={inputStyle} />
           <Button type="submit" variant="contained" color="primary" fullWidth sx={buttonStyle}>
-            Entrar
+            Login
           </Button>
         </form>
-        <p>Ainda não tem uma conta? <a href='?'>Criar conta</a></p>
+        <p>Ainda não tem uma conta? <Typography sx={linkCreateAccount} component="a" href='?'>Criar conta</Typography></p>
       </Paper>
     </Container>
   );

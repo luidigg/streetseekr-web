@@ -8,10 +8,11 @@ const LoginPage: React.FC = () => {
       <img
         className='background-image'
         //src='https://sqquimica.com/wp-content/uploads/2023/02/antipichacao.jpg'
-        src='./streetseekr-folder.png'
+        src='./streetseekr-folder-city.png'
         alt='Street'
       />
       <div className='login-box'>
+        <img className='app-icon' src='./mobile2.png' alt='small-logo'></img>
         <LoginPanel />
       </div>
     </div>
