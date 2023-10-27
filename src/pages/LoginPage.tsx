@@ -1,21 +1,33 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import LoginPanel from '../components/LoginForm';
 import CreateAccountPanel from '../components/CreateAccountForm';
 import '../styles/LoginPage.css';
 
+const images = ['./manhattan.jpg', './tokyo.jpg', './rio-de-janeiro.jpg', './copenhague.jpg', './sidney.jpg'];
+
+const getRandomImage = () => {
+  const randomIndex = Math.floor(Math.random() * images.length);
+  return images[randomIndex];
+};
+
 const LoginPage: React.FC = () => {
   const [mostrarLogin, setMostrarLogin] = useState(true);
+  const [backgroundImage, setBackgroundImage] = useState(getRandomImage());
 
   const alternarComponente = () => {
     setMostrarLogin(!mostrarLogin);
   };
 
+  useEffect(() => {
+    // Altera a imagem de fundo a cada recarregamento
+    setBackgroundImage(getRandomImage());
+  }, []);
 
   return (
     <div className='login-container'>
       <img
         className='background-image'
-        src='./manhattan.jpg'
+        src={backgroundImage}
         alt='place'
       />
       <div className='centered-text'>

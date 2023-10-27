@@ -5,8 +5,9 @@
 }
 
 .background-image {
-    width: 1100px;
+    max-width: 72%;
     height: auto;
+    object-fit: cover;
 }
 
 .login-box {
@@ -16,25 +17,18 @@
     align-items: center;
     justify-content: center;
     width: 50%;
+    max-width: 600px; /* Definindo uma largura máxima para a caixa */
     text-align: center;
 }
 
-/*
-.app-icon {
-    height: auto;
-    width: 150px;
-    max-height: 100vh;
-    border-radius: 10px;
-}*/
-
 .centered-text {
     position: absolute;
-    top: 48%;
-    left: 35%;
+    top: 47%; /* Centralizando verticalmente */
+    left: 35%; /* Centralizando horizontalmente */
     transform: translate(-50%, -50%);
     text-align: left;
-    line-height: 0.15;
+    line-height: 0.12;
     color: white;
     margin: 0;
-    font-size: 180px;
+    font-size: 12vw; /* Usando uma unidade de tamanho de fonte relativa à largura da tela */
 }

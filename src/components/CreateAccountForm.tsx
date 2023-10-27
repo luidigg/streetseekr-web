@@ -1,18 +1,39 @@
 import React, { useState } from 'react';
-import Container from '@mui/material/Container';
 import Paper from '@mui/material/Paper';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
+import CloseIcon from '@mui/icons-material/Close';
 import CheckIcon from '@mui/icons-material/Check';
 
-const paperStyle = {
+import { IconButton } from '@mui/material';
+
+const overlayStyle: React.CSSProperties = {
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    width: '100%',
+    height: '100%',
+    background: 'rgba(0, 0, 0, 0.7)',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: 1,
+    backdropFilter: 'blur(10px)',
+};
+
+
+const popupStyle = {
     padding: '2rem',
     display: 'flex',
     flexDirection: 'column',
-    gap: '10px',
+    gap: '5px',
     color: '#FF9820',
-    background: 'transparent',
+    background: '#000',
+    maxWidth:'400px',
+    height: '550px',
+    border:'solid 2px orange',
+    borderRadius: '20px',
 };
 
 const inputStyle = {
@@ -30,23 +51,16 @@ const inputStyle = {
             borderColor: 'transparent', // Cor da borda quando em foco
         },
     },
+    maxHeight: '75px',
 };
 
 const inputStylePassword = {
-    borderRadius: 4,
-    color: '#FF9820',
     background: 'transparent',
     border: 'solid 2px #FFF',
     maxWidth: '50%',
     '& .MuiFilledInput-root': {
         '& fieldset': {
             borderColor: '#FF9820', // Cor da borda do campo de senha
-        },
-        '&:hover fieldset': {
-            borderColor: '#FF9820',
-        },
-        '&.Mui-focused fieldset': {
-            borderColor: 'transparent',
         },
     },
     '& input': {
@@ -65,7 +79,7 @@ const labelStylePass = {
 const buttonStyle = {
     background: '#000',
     padding: '14px',
-    marginTop: '15px',
+    marginTop: '10px',
     border: '2px solid #FF9820',
     color: '#FF9820',
     borderRadius: 4,
@@ -78,12 +92,12 @@ const buttonStyle = {
 
 const inputContainerStyle = {
     display: 'flex',
-    gap: '10px',
+    gap: '5px',
 };
 
 const createAccountTxt = {
     textAlign: 'center',
-    fontSize: '2rem', // Tamanho da fonte
+    fontSize: '1.5rem', // Tamanho da fonte
     color: '#FF9820',
     fontWeight: 700,
 };
@@ -94,7 +108,13 @@ const infText = {
     fontSize: '15px',
 };
 
-const CreateAccountPanel: React.FC<{ alternarComponente: () => void }> = ({ alternarComponente }) => {
+const closeIcon = {
+    color: '#FFF',
+    width: '20px',
+    textAlign: 'right',
+}
+
+const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alternarComponente }) => {
     const [formData, setFormData] = useState({
         name: '',
         username: '',
@@ -106,12 +126,15 @@ const CreateAccountPanel: React.FC<{ alternarComponente: () => void }> = ({ alte
 
     const handleFormSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        // Aqui você pode adicionar a lógica para enviar os dados do formulário para o servidor
+        // Add your logic for form submission here
     };
 
     return (
-        <Container maxWidth="xs">
-            <Paper elevation={0} sx={paperStyle}>
+        <div style={overlayStyle}>
+            <Paper elevation={0} sx={popupStyle}>
+            <IconButton sx={closeIcon} onClick={alternarComponente} aria-label="Clear Input">
+                    <CloseIcon />
+                </IconButton>
                 <Typography variant="h3" sx={createAccountTxt}>Criar Conta</Typography>
                 <form onSubmit={handleFormSubmit}>
                     <TextField
@@ -156,7 +179,7 @@ const CreateAccountPanel: React.FC<{ alternarComponente: () => void }> = ({ alte
                         margin="normal"
                         fullWidth
                         multiline
-                        rows={4}
+                        rows={2}
                         inputProps={{ maxLength: 150 }}
                         sx={inputStyle}
                         value={formData.bio}
@@ -172,7 +195,7 @@ const CreateAccountPanel: React.FC<{ alternarComponente: () => void }> = ({ alte
                             type="password"
                             fullWidth
                             required
-                            sx={inputStylePassword}
+                            sx={{...inputStyle, ...inputStylePassword}}
                             value={formData.password}
                             InputProps={{ disableUnderline: true }}
                             InputLabelProps={{ style: labelStylePass }}
@@ -185,7 +208,7 @@ const CreateAccountPanel: React.FC<{ alternarComponente: () => void }> = ({ alte
                             type="password"
                             fullWidth
                             required
-                            sx={inputStylePassword}
+                            sx={{...inputStyle, ...inputStylePassword}}
                             value={formData.confirmPassword}
                             InputProps={{ disableUnderline: true }}
                             InputLabelProps={{ style: labelStylePass }}
@@ -202,10 +225,9 @@ const CreateAccountPanel: React.FC<{ alternarComponente: () => void }> = ({ alte
                     >
                     </Button>
                 </form>
-                <p>Já possui conta? <Typography sx={infText} component="a" href='#' onClick={alternarComponente}>Entrar</Typography></p>
             </Paper>
-        </Container>
+        </div>
     );
 };
 
-export default CreateAccountPanel;
+export default CreateAccountPopup;
