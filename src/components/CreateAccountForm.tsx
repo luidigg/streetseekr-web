@@ -25,14 +25,15 @@ const overlayStyle: React.CSSProperties = {
 
 const popupStyle = {
     padding: '2rem',
+    paddingTop: '1rem',
     display: 'flex',
     flexDirection: 'column',
     gap: '5px',
     color: '#FF9820',
     background: '#000',
-    maxWidth:'400px',
+    maxWidth: '400px',
     height: '550px',
-    border:'solid 2px orange',
+    border: 'solid 2px orange',
     borderRadius: '20px',
 };
 
@@ -102,17 +103,23 @@ const createAccountTxt = {
     fontWeight: 700,
 };
 
-const infText = {
-    color: '#FF9820',
-    textAlign: 'center',
-    fontSize: '15px',
-};
-
 const closeIcon = {
-    color: '#FFF',
+    color: '#FF9820',
     width: '20px',
-    textAlign: 'right',
+    marginLeft: '95%',
 }
+
+function formatNumericDate(input: string): string {
+    if (input.length <= 2) {
+        return input;
+    } else if (input.length <= 4) {
+        return `${input.slice(0, 2)}/${input.slice(2)}`;
+    } else {
+        return `${input.slice(0, 2)}/${input.slice(2, 4)}/${input.slice(4, 8)}`;
+    }
+}
+
+
 
 const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alternarComponente }) => {
     const [formData, setFormData] = useState({
@@ -124,15 +131,25 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
         confirmPassword: '',
     });
 
+
+    const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const input = e.target.value;
+        const numericValue = input.replace(/\D/g, ''); // Remova caracteres não numéricos
+        const formattedDate = formatNumericDate(numericValue);
+        setFormData((prevFormData) => ({ ...prevFormData, birthDate: formattedDate }));
+    };
+
+
     const handleFormSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         // Add your logic for form submission here
     };
 
+
     return (
         <div style={overlayStyle}>
             <Paper elevation={0} sx={popupStyle}>
-            <IconButton sx={closeIcon} onClick={alternarComponente} aria-label="Clear Input">
+                <IconButton sx={closeIcon} onClick={alternarComponente} aria-label="Clear Input">
                     <CloseIcon />
                 </IconButton>
                 <Typography variant="h3" sx={createAccountTxt}>Criar Conta</Typography>
@@ -171,7 +188,7 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
                         value={formData.birthDate}
                         InputProps={{ disableUnderline: true }}
                         InputLabelProps={{ style: labelStyle }}
-                        onChange={(e) => setFormData({ ...formData, birthDate: e.target.value })}
+                        onChange={handleDateChange}
                     />
                     <TextField
                         label="Bio (máximo 150 caracteres)"
@@ -195,7 +212,7 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
                             type="password"
                             fullWidth
                             required
-                            sx={{...inputStyle, ...inputStylePassword}}
+                            sx={{ ...inputStyle, ...inputStylePassword }}
                             value={formData.password}
                             InputProps={{ disableUnderline: true }}
                             InputLabelProps={{ style: labelStylePass }}
@@ -208,7 +225,7 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
                             type="password"
                             fullWidth
                             required
-                            sx={{...inputStyle, ...inputStylePassword}}
+                            sx={{ ...inputStyle, ...inputStylePassword }}
                             value={formData.confirmPassword}
                             InputProps={{ disableUnderline: true }}
                             InputLabelProps={{ style: labelStylePass }}
