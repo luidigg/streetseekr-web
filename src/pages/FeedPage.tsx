@@ -1,0 +1,113 @@
+import React, { useState } from 'react';
+import '../assets/FeedPage.css';
+import PostModel from '../components/PostModel';
+import Navbar from '../components/NavbarModel';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faLocationDot } from '@fortawesome/free-solid-svg-icons';
+import { faImage } from '@fortawesome/free-regular-svg-icons';
+import LeftBar from '../components/LeftBarModel';
+
+const examplePic = 'https://plus.college.indiana.edu/images/profiles/profiles-768x768/assistant.jpg';
+const examplePicLarge = 'https://i0.wp.com/www.eurodicas.com.br/wp-content/uploads/2018/03/tudo-sobre-a-dinamarca-2.jpg?fit=1360%2C907&ssl=1';
+
+const posts = [
+  {
+    id: 1,
+    type: 'text',
+    username: 'João Santos',
+    userpicUrl: { examplePic },
+    content: 'Primeira postagem no feed!',
+  },
+  {
+    id: 2,
+    type: 'text',
+    username: 'Paulo Gomes',
+    userpicUrl: { examplePic },
+    content: 'Outra postagem interessante. Mas dessa vez com mais linhas. Tipo, bastante linhas. Este código atualizado deve renderizar postagens de texto curto e postagens com fotos, aplicando estilos CSS apropriados. Certifique-se de fornecer as URLs reais das imagens de perfil e das imagens das postagens.',
+  },
+  {
+    id: 3,
+    type: 'photo',
+    username: 'Irmão do João',
+    userpicUrl: { examplePic },
+    content: 'Uma foto incrível!',
+    imageUrl: { examplePicLarge },
+  },
+  // Adicione mais postagens conforme necessário
+];
+
+const defaultUserpicUrl = 'https://static.vecteezy.com/system/resources/previews/020/765/399/non_2x/default-profile-account-unknown-icon-black-silhouette-free-vector.jpg'; // Valor padrão
+
+const FeedPage: React.FC = () => {
+  const [newPost, setNewPost] = useState('');
+  const [feed, setFeed] = useState(posts);
+
+  const handleNewPostChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setNewPost(e.target.value);
+  };
+
+  const handlePostSubmit = () => {
+    if (newPost.trim() === '') return;
+
+    const newPostObject = {
+      id: 4,
+      type: 'text',
+      username: 'current_user',
+      userpicUrl: { examplePic }, // Valor padrão ou URL da imagem de perfil
+      content: newPost,
+    };
+
+    setFeed([newPostObject, ...feed]);
+    setNewPost('');
+  };
+
+  return (
+    <>
+      <Navbar />
+      <div className='main-container'>
+        <div className='left-bar'>
+          <LeftBar />
+        </div>
+        <div className='feed-container'>
+          <div className='post-input'>
+            <img src={examplePic} className='publish-profile-pic' />
+            <input
+              type='text'
+              maxLength={300}
+              placeholder="Onde você está agora?"
+              value={newPost}
+              onChange={handleNewPostChange}
+            />
+          </div>
+          <div className='post-options'>
+            <div>
+              <FontAwesomeIcon className='option-icon' icon={faImage} size="lg" />
+              <FontAwesomeIcon className='option-icon' icon={faLocationDot} size='lg' />
+            </div>
+            <button onClick={handlePostSubmit}>Postar</button>
+          </div>
+          <hr style={{ borderColor: '#000', width: '100%' }} />
+          <div className='post-list'>
+            {feed.map((post) => (
+              <PostModel
+                key={post.id}
+                username={post.username}
+                //userpicUrl={post.userpicUrl || defaultUserpicUrl} // Use o valor padrão se userpicUrl for undefined
+                userpicUrl={examplePic}
+                content={post.content}
+                type={post.type}
+                //imageUrl={post.imageUrl}
+                imageUrl={examplePicLarge}
+              />
+            ))}
+          </div>
+        </div>
+        <div className='left-bar'>
+          <LeftBar />
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default FeedPage;

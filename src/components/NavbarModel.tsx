@@ -1,0 +1,13 @@
+import React from 'react';
+import '../assets/NavbarModel.css';
+import mobileImage from '../assets/mobile2full.png';
+
+const Navbar = () => {
+  return (
+    <div className="navbar">
+      <img src={mobileImage} alt="StreetSeekr" className="logo" />
+    </div>
+  );
+};
+
+export default Navbar;

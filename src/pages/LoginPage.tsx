@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import LoginPanel from '../components/LoginForm';
 import CreateAccountPanel from '../components/CreateAccountForm';
-import '../styles/LoginPage.css';
+import '../assets/LoginPage.css';
 
 const images = ['./manhattan.jpg', './tokyo.jpg', './rio-de-janeiro.jpg', './copenhague.jpg', './sidney.jpg'];
 

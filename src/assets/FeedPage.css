@@ -1,0 +1,116 @@
+/* FeedPage.css */
+.main-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+}
+
+.feed-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 10px;
+    background-color: #121212;
+}
+
+.post-input {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 5px;
+    width: 90%;
+}
+
+/* Estilo do input semelhante ao do Twitter */
+.post-input input {
+    flex: 1;
+    color: #e7e7e7;
+    padding: 10px;
+    border: #ababab solid 1px;
+    border-radius: 10px;
+    font-size: 18px;
+    outline: none;
+    background-color: transparent;
+    resize: none;
+    width: 100%;
+    line-height: 1.5;
+    /* Espaçamento entre linhas */
+    transition: all 0.2s;
+}
+
+/* Estilo do placeholder (texto de orientação) */
+.post-input input::placeholder {
+    color: #ccc;
+    /* Cor do placeholder */
+}
+
+/* Remova a borda padrão ao focar no input */
+.post-input input:focus {
+    /* n sei */
+}
+
+.post-list {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    /* A área de post ocupará o espaço restante na página */
+    max-height: 71.8vh;
+    /* Defina a altura máxima da área de post */
+    overflow-y: auto;
+}
+
+.publish-profile-pic {
+    width: 55px;
+    height: auto;
+    border-radius: 50%;
+    margin: 10px 10px 10px 0;
+}
+
+.post-options div {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin-left: 12%;
+}
+
+.post-options button {
+    background-color: #f77700;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-right: 5.2%;
+    transition: all 0.2s;
+}
+
+.post-options button:hover {
+    background-color: #c24a00;
+    color: #fff;
+}
+
+.post-options {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.option-icon {
+    margin: 0 30px 0 30px;
+    color: #fff;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.option-icon:hover {
+    color: #e75800
+}
+
+
+
+/******************/
+/* BARRA ESQUERDA */
+/******************/
