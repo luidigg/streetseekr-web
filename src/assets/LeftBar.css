@@ -1,38 +1,79 @@
 .left-bar {
     background-color: #45596d;
     padding: 20px;
-    width: 33%;
-    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    box-shadow: #45596d 2px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
 }
 
-.side-bar {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-.app-icon {
+.profile-pic {
     height: 98px;
-    width: auto;
-    margin: auto;
+    width: 98px;
+    object-fit: cover;
     border-radius: 10px;
+    margin-bottom: 5px;
 }
 
 .account-info {
     text-align: center;
+    color: #fff;
 }
 
-h3 {
-    font-size: 20px;
+.account-info h3 {
+    font-size: 24px;
+    margin-bottom: 0;
+    margin-top: 0;
+}
+
+.account-info p {
+    font-size: 15px;
+    margin-top: 0;
+    color: #8899a6;
+}
+
+.buttons {
+    width: 90%;
+    margin-top: 10px;
+    align-items: start;
+}
+
+.button-label {
+    margin-left: 10px;
+    padding-top: 4px;
+}
+
+.button-icon {
+    margin-left: 30%;
+}
+
+.buttons button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background-color: #8899a6;
+    width: 100%;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 15px;
+    font-size: 18px;
+    cursor: pointer;
     margin-bottom: 10px;
 }
 
-p {
-    font-size: 14px;
-    color: #8899a6;
+.logout-button {
+    background-color: #ff0000 !important;
+}
+
+.profile-info {
+    text-align: center;
+    border-top: 1px solid #8899a6;
+}
+
+.profile-info h4 {
+    font-size: 18px;
+    color: #fff;
 }

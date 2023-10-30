@@ -1,15 +1,34 @@
 import React from 'react';
 import '../assets/LeftBar.css';
-import mobile1 from '../assets/mobile1inverse.png';
+
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faSearch, faHome, faUser, faSignOutAlt } from '@fortawesome/free-solid-svg-icons';
 
 const LeftBar = () => {
   return (
-    <div className='sidebar'>
-      <img src={mobile1} alt='App Icon' className='app-icon' />
+    <div className='left-bar'>
+      <img src='https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?cs=srgb&dl=pexels-pixabay-220453.jpg&fm=jpg' alt='Profile' className='profile-pic' />
       <div className='account-info'>
-        <h3>Nome da Conta</h3>
-        <p>Versão do App: 1.0</p>
-        {/* Adicione outras informações da conta aqui */}
+        <h3>Jair Xandão</h3>
+        <p>@jairrosario</p>
+      </div>
+      <div className='buttons'>
+        <button>
+          <FontAwesomeIcon className="button-icon" icon={faHome} size="lg" />
+          <span className="button-label">Página Inicial</span>
+        </button>
+        <button>
+          <FontAwesomeIcon className="button-icon" icon={faSearch} size="lg" />
+          <span className="button-label">Pesquisar</span>
+        </button>
+        <button>
+          <FontAwesomeIcon className="button-icon" icon={faUser} size="lg" />
+          <span className="button-label">Meu Perfil</span>
+        </button>
+        <button>
+          <FontAwesomeIcon className="button-icon" icon={faSignOutAlt} size="lg" />
+          <span className="button-label">Logout</span>
+        </button>
       </div>
     </div>
   );

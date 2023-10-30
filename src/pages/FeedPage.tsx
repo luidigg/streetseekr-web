@@ -65,7 +65,7 @@ const FeedPage: React.FC = () => {
     <>
       <Navbar />
       <div className='main-container'>
-        <div className='left-bar'>
+        <div className='left-bar-div'>
           <LeftBar />
         </div>
         <div className='feed-container'>
