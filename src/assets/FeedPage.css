@@ -7,9 +7,12 @@
 
 .feed-container {
     max-width: 600px;
-    margin: 0 auto;
+    margin: 0;
     padding: 10px;
     background-color: #121212;
+    border-left: 1px solid #ccc;
+    border-right: 1px solid #ccc;
+    z-index: 2;
 }
 
 .post-input {
@@ -112,9 +115,10 @@
 
 
 /******************/
-/* BARRA ESQUERDA */
+/* BARRAS LATERAIS */
 /******************/
 
+.right-bar-div,
 .left-bar-div {
     width: 100%;
     display: flex;

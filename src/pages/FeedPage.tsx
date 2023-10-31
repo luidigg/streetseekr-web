@@ -6,6 +6,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLocationDot } from '@fortawesome/free-solid-svg-icons';
 import { faImage } from '@fortawesome/free-regular-svg-icons';
 import LeftBar from '../components/LeftBarModel';
+import RightBar from '../components/RightBarModel';
 
 const examplePic = 'https://plus.college.indiana.edu/images/profiles/profiles-768x768/assistant.jpg';
 const examplePicLarge = 'https://i0.wp.com/www.eurodicas.com.br/wp-content/uploads/2018/03/tudo-sobre-a-dinamarca-2.jpg?fit=1360%2C907&ssl=1';
@@ -102,8 +103,8 @@ const FeedPage: React.FC = () => {
             ))}
           </div>
         </div>
-        <div className='left-bar'>
-          <LeftBar />
+        <div className='right-bar-div'>
+          <RightBar />
         </div>
       </div>
     </>

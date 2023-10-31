@@ -1,8 +1,8 @@
 .left-bar {
-    background-color: #45596d;
+    background-color: #121212;
     padding: 20px;
     width: 100%;
-    box-shadow: #45596d 2px;
+    height: 87.5vh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -53,10 +53,10 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-    background-color: #8899a6;
+    background-color: transparent;
     width: 100%;
     color: #fff;
-    border: none;
+    border: solid 2px #ccc;
     border-radius: 5px;
     padding: 15px;
     font-size: 18px;
