@@ -1,4 +1,7 @@
 import React from 'react';
+import { format } from 'date-fns';
+import ptBR from 'date-fns/locale/pt-BR';
+
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHeart } from '@fortawesome/free-regular-svg-icons';
 import { faPaperPlane } from '@fortawesome/free-regular-svg-icons';
@@ -7,20 +10,28 @@ import '../assets/PostModel.css'; // Importe o arquivo de estilos
 
 interface PostProps {
   username: string;
+  userid: string;
   userpicUrl: string;
   content: string;
   type: string; // Adicione uma propriedade 'type' para indicar o tipo de post
   imageUrl?: string; // URL da imagem (opcional) para postagens com foto
+
+  datetime: Date;
 }
 
-const PostModel: React.FC<PostProps> = ({ username, userpicUrl, content, type, imageUrl }) => {
+const PostModel: React.FC<PostProps> = ({ username, userid, userpicUrl, content, type, imageUrl, datetime }) => {
+  const formattedDate = format(datetime, "dd/MM/yyyy HH:mm", { locale: ptBR });
   if (type === 'text') {
     // Renderizar post de texto curto
     return (
       <div className='post'>
         <div className='post-header'>
           <img src={userpicUrl} className='profile-pic-post' alt='Profile Pic' />
-          <div className='post-username'>{username}</div>
+          <div className='post-username'>
+            {username}
+            <span className='user-id'>{userid}</span>
+          </div>
+          <div className='datetime-post'>{formattedDate}</div>
         </div>
         <div className='post-content'>{content}</div>
         <hr className='interaction-divisor' />
@@ -40,7 +51,11 @@ const PostModel: React.FC<PostProps> = ({ username, userpicUrl, content, type, i
       <div className='post'>
         <div className='post-header'>
           <img src={userpicUrl} className='profile-pic-post' alt='Profile Pic' />
-          <div className='post-username'>{username}</div>
+          <div className='post-username'>
+            {username}
+            <span className='user-id'>{userid}</span>
+          </div>
+          <div className='datetime-post'>{formattedDate}</div>
         </div>
         <div className='post-content'>{content}</div>
         <img src={imageUrl} className='post-image' alt='Post Image' />

@@ -16,28 +16,32 @@ const posts = [
     id: 1,
     type: 'text',
     username: 'João Santos',
-    userpicUrl: { examplePic },
+    userid: '@jorgesantos',
+    userpicUrl: 'URL_da_imagem_de_perfil_1',
     content: 'Primeira postagem no feed!',
+    datetime: new Date('2023-10-31T10:00:00'), // Exemplo de data e hora
   },
   {
     id: 2,
     type: 'text',
     username: 'Paulo Gomes',
-    userpicUrl: { examplePic },
+    userid: '@jorgesantos',
+    userpicUrl: 'URL_da_imagem_de_perfil_2',
     content: 'Outra postagem interessante. Mas dessa vez com mais linhas. Tipo, bastante linhas. Este código atualizado deve renderizar postagens de texto curto e postagens com fotos, aplicando estilos CSS apropriados. Certifique-se de fornecer as URLs reais das imagens de perfil e das imagens das postagens.',
+    datetime: new Date('2023-10-31T11:30:00'), // Exemplo de data e hora
   },
   {
     id: 3,
     type: 'photo',
     username: 'Irmão do João',
-    userpicUrl: { examplePic },
+    userid: '@jorgesantos',
+    userpicUrl: 'URL_da_imagem_de_perfil_3',
     content: 'Uma foto incrível!',
-    imageUrl: { examplePicLarge },
+    imageUrl: 'URL_da_imagem_da_postagem_1',
+    datetime: new Date('2023-10-31T12:45:00'), // Exemplo de data e hora
   },
   // Adicione mais postagens conforme necessário
 ];
-
-const defaultUserpicUrl = 'https://static.vecteezy.com/system/resources/previews/020/765/399/non_2x/default-profile-account-unknown-icon-black-silhouette-free-vector.jpg'; // Valor padrão
 
 const FeedPage: React.FC = () => {
   const [newPost, setNewPost] = useState('');
@@ -54,8 +58,11 @@ const FeedPage: React.FC = () => {
       id: 4,
       type: 'text',
       username: 'current_user',
-      userpicUrl: { examplePic }, // Valor padrão ou URL da imagem de perfil
+      userid: '@dousuario',
+      userpicUrl: examplePic, // Use a URL real da imagem de perfil
       content: newPost,
+      datetime: new Date(), // Use a data atual
+      imageUrl: undefined, // Defina imageUrl como undefined para posts de texto
     };
 
     setFeed([newPostObject, ...feed]);
@@ -87,18 +94,19 @@ const FeedPage: React.FC = () => {
             </div>
             <button onClick={handlePostSubmit}>Postar</button>
           </div>
-          <hr style={{ borderColor: '#000', width: '100%' }} />
+          <hr style={{ border: 'solid 1px #3e1c0a', width: '100%' }} />
           <div className='post-list'>
             {feed.map((post) => (
               <PostModel
                 key={post.id}
                 username={post.username}
-                //userpicUrl={post.userpicUrl || defaultUserpicUrl} // Use o valor padrão se userpicUrl for undefined
+                userid={post.userid}
+                // Use o valor padrão se userpicUrl for undefined
                 userpicUrl={examplePic}
                 content={post.content}
                 type={post.type}
-                //imageUrl={post.imageUrl}
                 imageUrl={examplePicLarge}
+                datetime={post.datetime} // Adicione a propriedade 'datetime' para exibir a data
               />
             ))}
           </div>

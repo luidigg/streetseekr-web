@@ -26,6 +26,26 @@
 
 .post-username {
   font-size: 18px;
+  display: flex;
+  align-self: left;
+  flex-direction: column;
+  text-align: left;
+  margin-left: 10px;
+  width: calc(100% - 100px);
+}
+
+.user-id {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.datetime-post {
+  font-size: 12px;
+  font-weight: 500;
+  width: 100%;
+  margin-right: 30px;
+  text-align: right !important;
+  color: #ccccccbb;
 }
 
 .post-content {

@@ -15,6 +15,7 @@
     object-fit: cover;
     border-radius: 10px;
     margin-bottom: 5px;
+    margin-top: 40px;
 }
 
 .account-info {
@@ -36,12 +37,12 @@
 
 .buttons {
     width: 90%;
-    margin-top: 10px;
-    align-items: start;
+    margin-top: 10vh;
+    align-self: center;
 }
 
 .button-label {
-    margin-left: 10px;
+    margin-left: 20px;
     padding-top: 4px;
 }
 
@@ -56,12 +57,26 @@
     background-color: transparent;
     width: 100%;
     color: #fff;
-    border: solid 2px #ccc;
+    border: none;
     border-radius: 5px;
     padding: 15px;
     font-size: 18px;
     cursor: pointer;
     margin-bottom: 10px;
+    transition: all 0.1s;
+}
+
+.buttons button:hover {
+    background-color: rgba(255, 132, 0, 0.227)
+}
+.buttons button:hover:last-child {
+    background-color: rgba(255, 0, 0, 0.227)
+}
+
+.buttons hr {
+    border: 2px solid;
+    border-radius: 10px;
+    border-color: #8899a679;
 }
 
 .logout-button {
