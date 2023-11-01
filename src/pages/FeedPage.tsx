@@ -15,6 +15,7 @@ const posts = [
   {
     id: 1,
     type: 'text',
+    postid: 'abc123',
     username: 'João Santos',
     userid: '@jorgesantos',
     userpicUrl: 'URL_da_imagem_de_perfil_1',
@@ -24,6 +25,7 @@ const posts = [
   {
     id: 2,
     type: 'text',
+    postid: 'abc123',
     username: 'Paulo Gomes',
     userid: '@jorgesantos',
     userpicUrl: 'URL_da_imagem_de_perfil_2',
@@ -33,6 +35,7 @@ const posts = [
   {
     id: 3,
     type: 'photo',
+    postid: 'abc123',
     username: 'Irmão do João',
     userid: '@jorgesantos',
     userpicUrl: 'URL_da_imagem_de_perfil_3',
@@ -57,6 +60,7 @@ const FeedPage: React.FC = () => {
     const newPostObject = {
       id: 4,
       type: 'text',
+      postid: 'abc123',
       username: 'current_user',
       userid: '@dousuario',
       userpicUrl: examplePic, // Use a URL real da imagem de perfil
@@ -98,15 +102,15 @@ const FeedPage: React.FC = () => {
           <div className='post-list'>
             {feed.map((post) => (
               <PostModel
-                key={post.id}
-                username={post.username}
-                userid={post.userid}
-                // Use o valor padrão se userpicUrl for undefined
-                userpicUrl={examplePic}
-                content={post.content}
-                type={post.type}
-                imageUrl={examplePicLarge}
-                datetime={post.datetime} // Adicione a propriedade 'datetime' para exibir a data
+              key={post.id}
+              postid={post.postid}
+              username={post.username}
+              userid={post.userid}
+              userpicUrl={examplePic} // Certifique-se de que userpicUrl seja definido corretamente
+              content={post.content}
+              type={post.type}
+              imageUrl={examplePicLarge} // Certifique-se de que imageUrl seja definido corretamente
+              datetime={post.datetime}
               />
             ))}
           </div>

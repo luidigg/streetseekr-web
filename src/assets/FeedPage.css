@@ -46,18 +46,13 @@
     /* Cor do placeholder */
 }
 
-/* Remova a borda padrão ao focar no input */
-.post-input input:focus {
-    /* n sei */
-}
-
 .post-list {
     display: flex;
     flex-direction: column;
     flex: 1;
     align-items: center;
     /* A área de post ocupará o espaço restante na página */
-    max-height: 71.8vh;
+    max-height: calc(100vh - 200px);
     /* Defina a altura máxima da área de post */
     overflow-y: auto;
 }
@@ -65,7 +60,7 @@
 .publish-profile-pic {
     width: 55px;
     height: auto;
-    border-radius: 50%;
+    border-radius: 10px;
     margin: 10px 10px 10px 0;
 }
 
