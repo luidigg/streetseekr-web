@@ -43,7 +43,6 @@
 /* Estilo do placeholder (texto de orientação) */
 .post-input input::placeholder {
     color: #ccc;
-    /* Cor do placeholder */
 }
 
 .post-list {
@@ -52,7 +51,7 @@
     flex: 1;
     align-items: center;
     /* A área de post ocupará o espaço restante na página */
-    max-height: calc(100vh - 200px);
+    max-height: calc(100vh - 220px);
     /* Defina a altura máxima da área de post */
     overflow-y: auto;
 }

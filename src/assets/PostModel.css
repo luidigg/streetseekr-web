@@ -10,7 +10,7 @@
 }
 
 .context-menu {
-  background-color: #69696996;
+  background-color: #484848bb;
   font-size: 11px;
   width: 100px;
   position: absolute;
@@ -67,6 +67,39 @@
   margin-top: 0;
   padding: 10px;
   text-align: left;
+}
+
+.checkin-div {
+  background-color: #c66d00;
+  width: 50%;
+  height: 60px;
+  border-radius: 10px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.checkin-div p {
+  font-size: 12px;
+}
+
+.checkin-div h3 {
+  font-size: 20px;
+}
+
+.checkin-content {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  margin-left: 12%;
+}
+
+.checkin-content img {
+  border-radius: 4px;
+  width: 120px;
+  height: auto;
 }
 
 .post-image {

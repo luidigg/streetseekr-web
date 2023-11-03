@@ -18,6 +18,7 @@ const posts = [
     postid: 'abc123',
     username: 'João Santos',
     userid: '@jorgesantos',
+    place: 'Lisboa, Portugal',
     userpicUrl: 'URL_da_imagem_de_perfil_1',
     content: 'Primeira postagem no feed!',
     datetime: new Date('2023-10-31T10:00:00'), // Exemplo de data e hora
@@ -25,9 +26,10 @@ const posts = [
   {
     id: 2,
     type: 'text',
-    postid: 'abc123',
+    postid: 'abcJUAN',
     username: 'Paulo Gomes',
     userid: '@jorgesantos',
+    place: 'Lisboa, Portugal',
     userpicUrl: 'URL_da_imagem_de_perfil_2',
     content: 'Outra postagem interessante. Mas dessa vez com mais linhas. Tipo, bastante linhas. Este código atualizado deve renderizar postagens de texto curto e postagens com fotos, aplicando estilos CSS apropriados. Certifique-se de fornecer as URLs reais das imagens de perfil e das imagens das postagens.',
     datetime: new Date('2023-10-31T11:30:00'), // Exemplo de data e hora
@@ -35,9 +37,22 @@ const posts = [
   {
     id: 3,
     type: 'photo',
-    postid: 'abc123',
+    postid: 'abc910',
     username: 'Irmão do João',
     userid: '@jorgesantos',
+    place: 'Lisboa, Portugal',
+    userpicUrl: 'URL_da_imagem_de_perfil_3',
+    content: 'Uma foto incrível!',
+    imageUrl: 'URL_da_imagem_da_postagem_1',
+    datetime: new Date('2023-10-31T12:45:00'), // Exemplo de data e hora
+  },
+  {
+    id: 4,
+    type: 'checkin',
+    postid: 'abc910',
+    username: 'Gustavo',
+    userid: '@jorgesantos',
+    place: 'Lisboa, Portugal',
     userpicUrl: 'URL_da_imagem_de_perfil_3',
     content: 'Uma foto incrível!',
     imageUrl: 'URL_da_imagem_da_postagem_1',
@@ -63,6 +78,7 @@ const FeedPage: React.FC = () => {
       postid: 'abc123',
       username: 'current_user',
       userid: '@dousuario',
+      place: 'Lisboa, Portugal',
       userpicUrl: examplePic, // Use a URL real da imagem de perfil
       content: newPost,
       datetime: new Date(), // Use a data atual
@@ -106,6 +122,7 @@ const FeedPage: React.FC = () => {
               postid={post.postid}
               username={post.username}
               userid={post.userid}
+              place={post.place}
               userpicUrl={examplePic} // Certifique-se de que userpicUrl seja definido corretamente
               content={post.content}
               type={post.type}

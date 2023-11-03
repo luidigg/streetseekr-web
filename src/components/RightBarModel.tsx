@@ -1,19 +1,44 @@
 // RightBar.js
 import React from 'react';
 import '../assets/RightBar.css';
+import FollowerBoxModel from './FollowerBox';
 
 const RightBar = () => {
+
+  const followRequests = [
+    'Usuário 1 solicitou seguir você',
+    'Usuário 2 solicitou seguir você',
+    // Adicione mais solicitações conforme necessário
+  ];
+
   return (
     <div className='right-bar'>
-      <div className='chat'>
-        <h3>Chat</h3>
-        {/* Adicione aqui a lista de conversas ou mensagens */}
-      </div>
-      <div className='options'>
-        <h3>Opções</h3>
+      <div className='follow'>
+        <h3 className='box-title'>Solicitações para seguir</h3>
         <ul>
-          <li>Solicitações de seguir</li>
-          {/* Adicione mais opções conforme necessário */}
+          {followRequests.map((request, index) => (
+            <li key={index} className="follow-request">
+              {request}
+              <button className="accept-button">Aceitar</button>
+              <button className="reject-button">Rejeitar</button>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <hr />
+      <h3 className='box-title'>Chat</h3>
+      <div className='chat'>
+        <ul className='chat-people'>
+            <FollowerBoxModel name={'Maria Joaquina'} username={'joaquinas19'} userpicUrl={'https://i.pinimg.com/474x/71/8a/af/718aafc373ec9e39756612d489b3e4f2.jpg'} />
+            <FollowerBoxModel name={'Maria Joaquina'} username={'joaquinas19'} userpicUrl={'https://i.pinimg.com/474x/71/8a/af/718aafc373ec9e39756612d489b3e4f2.jpg'} />
+            <FollowerBoxModel name={'Maria Joaquina'} username={'joaquinas19'} userpicUrl={'https://i.pinimg.com/474x/71/8a/af/718aafc373ec9e39756612d489b3e4f2.jpg'} />
+            <FollowerBoxModel name={'Maria Joaquina'} username={'joaquinas19'} userpicUrl={'https://i.pinimg.com/474x/71/8a/af/718aafc373ec9e39756612d489b3e4f2.jpg'} />
+            <FollowerBoxModel name={'Maria Joaquina'} username={'joaquinas19'} userpicUrl={'https://i.pinimg.com/474x/71/8a/af/718aafc373ec9e39756612d489b3e4f2.jpg'} />
+            <FollowerBoxModel name={'Maria Joaquina'} username={'joaquinas19'} userpicUrl={'https://i.pinimg.com/474x/71/8a/af/718aafc373ec9e39756612d489b3e4f2.jpg'} />
+            <FollowerBoxModel name={'Maria Joaquina'} username={'joaquinas19'} userpicUrl={'https://i.pinimg.com/474x/71/8a/af/718aafc373ec9e39756612d489b3e4f2.jpg'} />
+            <FollowerBoxModel name={'Maria Joaquina'} username={'joaquinas19'} userpicUrl={'https://i.pinimg.com/474x/71/8a/af/718aafc373ec9e39756612d489b3e4f2.jpg'} />
+            <FollowerBoxModel name={'Maria Joaquina'} username={'joaquinas19'} userpicUrl={'https://i.pinimg.com/474x/71/8a/af/718aafc373ec9e39756612d489b3e4f2.jpg'} />
+            <FollowerBoxModel name={'Maria Joaquina'} username={'joaquinas19'} userpicUrl={'https://i.pinimg.com/474x/71/8a/af/718aafc373ec9e39756612d489b3e4f2.jpg'} />
         </ul>
       </div>
     </div>
