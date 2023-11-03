@@ -72,7 +72,6 @@ const FeedPage: React.FC = () => {
   const scrollToTop = () => {
     if (feedPageRef.current) {
       feedPageRef.current.scrollTop = 0;
-      const duration = 500;
     }
   }
 
