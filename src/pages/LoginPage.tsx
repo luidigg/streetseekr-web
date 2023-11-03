@@ -35,8 +35,9 @@ const LoginPage: React.FC = () => {
         <h1 style={{ marginBottom: '100px' }}>Seekr</h1>
       </div>
       <div className='login-box'>
+        <LoginPanel alternarComponente={alternarComponente} />
         {mostrarLogin ? (
-          <LoginPanel alternarComponente={alternarComponente} />
+          null
         ) : (
           <CreateAccountPanel alternarComponente={alternarComponente} />
         )}
