@@ -54,6 +54,7 @@
     max-height: calc(100vh - 220px);
     /* Defina a altura máxima da área de post */
     overflow-y: auto;
+    scroll-behavior: smooth;
 }
 
 .publish-profile-pic {

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import '../assets/FeedPage.css';
 import PostModel from '../components/PostModel';
 import Navbar from '../components/NavbarModel';
@@ -61,9 +61,20 @@ const posts = [
   // Adicione mais postagens conforme necessário
 ];
 
+
+
 const FeedPage: React.FC = () => {
   const [newPost, setNewPost] = useState('');
   const [feed, setFeed] = useState(posts);
+
+  const feedPageRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollToTop = () => {
+    if (feedPageRef.current) {
+      feedPageRef.current.scrollTop = 0;
+      const duration = 500;
+    }
+  }
 
   const handleNewPostChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setNewPost(e.target.value);
@@ -94,7 +105,7 @@ const FeedPage: React.FC = () => {
       <Navbar />
       <div className='main-container'>
         <div className='left-bar-div'>
-          <LeftBar />
+          <LeftBar scrollToTop={scrollToTop} />
         </div>
         <div className='feed-container'>
           <div className='post-input'>
@@ -115,19 +126,19 @@ const FeedPage: React.FC = () => {
             <button onClick={handlePostSubmit}>Postar</button>
           </div>
           <hr style={{ border: 'solid 1px #3e1c0a', width: '100%' }} />
-          <div className='post-list'>
+          <div className='post-list' ref={feedPageRef}>
             {feed.map((post) => (
               <PostModel
-              key={post.id}
-              postid={post.postid}
-              username={post.username}
-              userid={post.userid}
-              place={post.place}
-              userpicUrl={examplePic} // Certifique-se de que userpicUrl seja definido corretamente
-              content={post.content}
-              type={post.type}
-              imageUrl={examplePicLarge} // Certifique-se de que imageUrl seja definido corretamente
-              datetime={post.datetime}
+                key={post.id}
+                postid={post.postid}
+                username={post.username}
+                userid={post.userid}
+                place={post.place}
+                userpicUrl={examplePic} // Certifique-se de que userpicUrl seja definido corretamente
+                content={post.content}
+                type={post.type}
+                imageUrl={examplePicLarge} // Certifique-se de que imageUrl seja definido corretamente
+                datetime={post.datetime}
               />
             ))}
           </div>
