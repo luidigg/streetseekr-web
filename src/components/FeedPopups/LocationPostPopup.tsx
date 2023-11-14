@@ -4,10 +4,10 @@ import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
 import { Input, Button } from '@mui/material';
 
-import '../../assets/PopupStyles.css';
+import '../../assets/styles/PopupStyles.css';
 
 const overlayStyle = {
-  position: 'fixed',
+  position: 'fixed' as 'fixed', // Corrigir o tipo da propriedade position
   top: 0,
   left: 0,
   width: '100%',
@@ -20,6 +20,7 @@ const overlayStyle = {
   backdropFilter: 'blur(10px)',
 };
 
+
 const closeIconStyle = {
   color: '#FF9820',
   width: '20px',
@@ -30,7 +31,7 @@ const popupStyle = {
   padding: '2rem',
   paddingTop: '1rem',
   display: 'flex',
-  flexDirection: 'column',
+  flexDirection: 'column' as 'column', // Corrigir o tipo da propriedade flexDirection
   alignItems: 'center',
   gap: '10px',
   color: '#FF9820',
@@ -41,7 +42,15 @@ const popupStyle = {
   borderRadius: '20px',
 };
 
+const inputContainerStyle = {
+  width: '100%', // Garante que o contêiner ocupe a largura total
+  display: 'flex', // Alteração: Use flex para organizar os elementos em linha
+  gap: '10px', // Espaçamento entre os elementos
+  alignItems: 'center', // Alinha os elementos verticalmente ao centro
+};
+
 const inputStyle = {
+  flex: 1, // Ocupa o restante do espaço disponível
   borderRadius: '10px',
   color: '#000',
   background: '#fff',
@@ -80,26 +89,25 @@ const CheckInPopup: React.FC<CheckInPopupProps> = ({ togglePopup }) => {
 
   return (
     <div style={overlayStyle}>
-      <Paper elevation={0} sx={popupStyle} className='checkin-popup'>
-        <IconButton sx={closeIconStyle} onClick={togglePopup} aria-label="Clear Input">
+      <Paper elevation={0} style={popupStyle} className='checkin-popup'>
+        <IconButton style={closeIconStyle} onClick={togglePopup} aria-label="Clear Input">
           <CloseIcon />
         </IconButton>
-        <h2>Create Check-In</h2>
-        <Input
-          placeholder="Share your check-in..."
-          type='text'
-          fullWidth
-          sx={inputStyle}
-          value={checkInText}
-          onChange={handleCheckInTextChange}
-          disableUnderline={true}
-        />
-        <Button
-          onClick={handleCheckInSubmit}
-          sx={checkInButtonStyle}
-        >
-          Share Check-In
+        <h2>Fazer Check-In</h2>
+        <div style={inputContainerStyle}>
+          <Input
+            placeholder="Onde você está agora?"
+            type='text'
+            fullWidth
+            style={inputStyle}
+            value={checkInText}
+            onChange={handleCheckInTextChange}
+            disableUnderline={true}
+          />
+        <Button onClick={handleCheckInSubmit} style={checkInButtonStyle}>
+          Publicar
         </Button>
+        </div>
       </Paper>
     </div>
   );

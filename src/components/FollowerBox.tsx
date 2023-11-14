@@ -1,5 +1,5 @@
 import React from 'react';
-import '../assets/FollowerBox.css';
+import '../assets/styles/FollowerBox.css';
 
 interface FollowerBoxProps {
     name: string;

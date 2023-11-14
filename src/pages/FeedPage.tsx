@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import '../assets/FeedPage.css';
+import '../assets/styles/FeedPage.css';
 import PostModel from '../components/PostModel';
 import Navbar from '../components/NavbarModel';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -7,6 +7,8 @@ import { faLocationDot } from '@fortawesome/free-solid-svg-icons';
 import { faImage } from '@fortawesome/free-regular-svg-icons';
 import LeftBar from '../components/LeftBarModel';
 import RightBar from '../components/RightBarModel';
+import CheckInPopup from '../components/FeedPopups/LocationPostPopup';
+import PhotoPopup from '../components/FeedPopups/PhotoPostPopup';
 
 const examplePic = 'https://plus.college.indiana.edu/images/profiles/profiles-768x768/assistant.jpg';
 const examplePicLarge = 'https://i0.wp.com/www.eurodicas.com.br/wp-content/uploads/2018/03/tudo-sobre-a-dinamarca-2.jpg?fit=1360%2C907&ssl=1';
@@ -66,6 +68,16 @@ const posts = [
 const FeedPage: React.FC = () => {
   const [newPost, setNewPost] = useState('');
   const [feed, setFeed] = useState(posts);
+  const [isCheckInPopupOpen, setIsCheckInPopupOpen] = useState(false);
+  const [isPhotoPopupOpen, setIsPhotoPopupOpen] = useState(false);
+
+  const openCheckInPopup = () => {
+    setIsCheckInPopupOpen(true);
+  };
+
+  const openPhotoPopup = () => {
+    setIsPhotoPopupOpen(true);
+  }
 
   const feedPageRef = useRef<HTMLDivElement | null>(null);
 
@@ -119,8 +131,8 @@ const FeedPage: React.FC = () => {
           </div>
           <div className='post-options'>
             <div>
-              <FontAwesomeIcon className='option-icon' icon={faImage} size="lg" />
-              <FontAwesomeIcon className='option-icon' icon={faLocationDot} size='lg' />
+              <FontAwesomeIcon className='option-icon' icon={faImage} size="lg" onClick={openPhotoPopup} />
+              <FontAwesomeIcon className='option-icon' icon={faLocationDot} size='lg' onClick={openCheckInPopup} />
             </div>
             <button onClick={handlePostSubmit}>Postar</button>
           </div>
@@ -146,6 +158,12 @@ const FeedPage: React.FC = () => {
           <RightBar />
         </div>
       </div>
+      {isCheckInPopupOpen && (
+        <CheckInPopup togglePopup={() => setIsCheckInPopupOpen(false)} />
+      )}
+      {isPhotoPopupOpen && (
+        <PhotoPopup togglePopup={() => setIsPhotoPopupOpen(false)} />
+      )}
     </>
   );
 };

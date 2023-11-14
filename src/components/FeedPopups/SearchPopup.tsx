@@ -7,7 +7,7 @@ import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
 import { Input } from '@mui/material';
 
-import '../../assets/PopupStyles.css';
+import '../../assets/styles/PopupStyles.css';
 
 const overlayStyle: React.CSSProperties = {
     position: 'fixed',

@@ -1,6 +1,6 @@
 // RightBar.js
 import React from 'react';
-import '../assets/RightBar.css';
+import '../assets/styles/RightBar.css';
 import FollowerBoxModel from './FollowerBox';
 
 const RightBar = () => {

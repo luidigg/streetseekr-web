@@ -7,7 +7,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHeart } from '@fortawesome/free-regular-svg-icons';
 import { faPaperPlane } from '@fortawesome/free-regular-svg-icons';
 
-import '../assets/PostModel.css'; // Importe o arquivo de estilos
+import '../assets/styles/PostModel.css'; // Importe o arquivo de estilos
 import checkinArrow  from '../assets/images/checkin-arrow.png';
 
 interface PostProps {

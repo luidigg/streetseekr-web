@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import '../assets/LeftBar.css';
+import '../assets/styles/LeftBar.css';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSearch, faHome, faUser, faSignOutAlt, faCircleInfo } from '@fortawesome/free-solid-svg-icons';

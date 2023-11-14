@@ -1,5 +1,5 @@
 import React from 'react';
-import '../assets/NavbarModel.css';
+import '../assets/styles/NavbarModel.css';
 import mobileImage from '../assets/images/mobile2full.png';
 
 const Navbar = () => {
