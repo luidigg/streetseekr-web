@@ -48,17 +48,26 @@ const picUploaderInput = {
 };
 
 const uploadButtonLabel = {
+    flex: 1,
     borderRadius: '10px',
-    background: '#FF9820',
-    color: '#000',
-    padding: '15px',
-    height: '35px',
+    background: '#000',
+    color: '#FF9820',
+    border: 'solid 1px #FF9820',
+    padding: '12px 15px 12px 15px',
     fontWeight: 'bold',
     cursor: 'pointer', // Alterar o cursor ao passar o mouse
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
+    width: '45%',
 };
+
+const buttonsPost = {
+    display: 'flex',
+    justifyContent: 'space-between',
+    width: '90%',
+    gap: '10px',
+}
 
 
 const inputContainerStyle = {
@@ -80,18 +89,20 @@ const inputStyle = {
 
 const imagePreviewStyle = {
     maxWidth: '100%',
-    maxHeight: '200px',
+    maxHeight: '270px',
     borderRadius: '10px',
-    marginBottom: '10px',
+    marginBottom: '5px',
 };
 
-const uploadButtonStyle = {
+const postButtonStyle = {
     borderRadius: '10px',
     background: '#FF9820',
     color: '#000',
     padding: '15px',
     height: '45px',
     fontWeight: 'bold',
+    width: '45%',
+    border: 'solid 1px #FF9820',
 };
 
 const PhotoPopup: React.FC<PhotoPopupProps> = ({ togglePopup }) => {
@@ -119,8 +130,6 @@ const PhotoPopup: React.FC<PhotoPopupProps> = ({ togglePopup }) => {
     };
 
     const handlePostSubmit = () => {
-        // Handle the photo post submission here
-        // You can send the caption, selectedImage, and other data to your server or perform any other necessary actions.
         console.log('Caption:', caption);
         console.log('Selected Image:', selectedImage);
         // Close the popup
@@ -136,28 +145,32 @@ const PhotoPopup: React.FC<PhotoPopupProps> = ({ togglePopup }) => {
                 <h2>Postar Foto</h2>
                 <div style={inputContainerStyle}>
                     {imagePreview && <img src={imagePreview} alt="Preview" style={imagePreviewStyle} />}
-                    <Input
-                        placeholder="Adicione uma legenda..."
-                        type='text'
-                        fullWidth
-                        style={inputStyle}
-                        value={caption}
-                        onChange={(e) => setCaption(e.target.value)}
-                        disableUnderline={true}
-                    />
-                    <label htmlFor="picUploader" style={uploadButtonLabel}>
-                        Escolher Foto
-                    </label>
-                    <input
-                        type="file"
-                        accept="image/*"
-                        id="picUploader"
-                        style={picUploaderInput}
-                        onChange={handleImageChange}
-                    />
-                    <Button onClick={handlePostSubmit} style={uploadButtonStyle}>
-                        Postar Foto
-                    </Button>
+                    {imagePreview && (
+                        <Input
+                            placeholder="Adicione uma legenda..."
+                            type='text'
+                            fullWidth
+                            style={inputStyle}
+                            value={caption}
+                            onChange={(e) => setCaption(e.target.value)}
+                            disableUnderline={true}
+                        />
+                    )}
+                    <div style={buttonsPost}>
+                        <label htmlFor="picUploader" style={uploadButtonLabel}>
+                            Escolher Foto
+                        </label>
+                        <input
+                            type="file"
+                            accept="image/*"
+                            id="picUploader"
+                            style={picUploaderInput}
+                            onChange={handleImageChange}
+                        />
+                        <Button onClick={handlePostSubmit} style={postButtonStyle}>
+                            Publicar
+                        </Button>
+                    </div>
                 </div>
             </Paper>
         </div>
