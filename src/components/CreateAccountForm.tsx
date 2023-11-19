@@ -7,6 +7,8 @@ import CloseIcon from '@mui/icons-material/Close';
 import CheckIcon from '@mui/icons-material/Check';
 
 import { IconButton } from '@mui/material';
+import { createUser } from '../services/dataAcess/createA';
+import { useNavigate } from 'react-router-dom';
 
 const overlayStyle: React.CSSProperties = {
     position: 'fixed',
@@ -32,7 +34,7 @@ const popupStyle = {
     color: '#FF9820',
     background: '#000',
     maxWidth: '400px',
-    height: '550px',
+    height: '580px',
     border: 'solid 2px orange',
     borderRadius: '20px',
 };
@@ -121,16 +123,32 @@ function formatNumericDate(input: string): string {
 
 
 
+
+////////
+////////
+
+
+
 const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alternarComponente }) => {
     const [formData, setFormData] = useState({
-        name: '',
         username: '',
-        birthDate: '',
-        bio: '',
         password: '',
         confirmPassword: '',
+        name: '',
+        profilePic: '',
+        bio: '',
+        location: '',
+        birthDate: '',
     });
 
+    const [errors, setErrors] = useState({
+        username: '',
+        password: '',
+        name: '',
+        birthDate: '',
+    });
+
+    const navigate = useNavigate();
 
     const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const input = e.target.value;
@@ -139,10 +157,90 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
         setFormData((prevFormData) => ({ ...prevFormData, birthDate: formattedDate }));
     };
 
-
-    const handleFormSubmit = (e: React.FormEvent) => {
+    const handleFormSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        // Add your logic for form submission here
+
+        try {
+            // Adicione lógica para validar campos antes de chamar createUser, se necessário
+            const isoFormattedDate = formData.birthDate.split('/').reverse().join('/');
+            const birthDate = new Date(isoFormattedDate);
+            
+            const formatedUsername = '@' + formData.username;
+
+            // Zera os erros antes de cada submissão
+            setErrors({
+                username: '',
+                password: '',
+                name: '',
+                birthDate: '',
+            });
+
+            // Verifica se o campo name está vazio
+            if (formData.name.trim() === '') {
+                setErrors((prevErrors) => ({ ...prevErrors, name: 'O campo "Nome" não pode estar vazio.' }));
+                return;
+            }
+
+            // Verifica se o username está vazio e atribui um valor padrão se necessário
+            if (formData.username.trim() === '') {
+                setErrors((prevErrors) => ({ ...prevErrors, username: 'O nome de usuário não pode estar vazio.' }));
+                return;
+            }
+
+            
+            // NASCIMENTO
+            // Defina um intervalo razoável de 14 a 120 anos
+            const minAgeDate = new Date();
+            minAgeDate.setFullYear(minAgeDate.getFullYear() - 120);
+
+            const maxAgeDate = new Date();
+            maxAgeDate.setFullYear(maxAgeDate.getFullYear() - 13);
+
+            // se usuario > 120 anos
+            if (birthDate < minAgeDate) {
+                setErrors((prevErrors) => ({ ...prevErrors, birthDate: 'A data de nascimento não é válida' }));
+                return;
+            }
+
+            // se usuario < 14 anos
+            if (birthDate > maxAgeDate) {
+                setErrors((prevErrors) => ({ ...prevErrors, birthDate: 'A idade mínima recomendada para uso da aplicação é de 14 anos.' }));
+                return;
+            }
+
+            // Verifica se a senha está vazia e atribui um valor padrão se necessário
+            if (formData.password === '') {
+                setErrors((prevErrors) => ({ ...prevErrors, password: 'O campo de senha não pode estar vazio.' }));
+                return;
+            }
+
+            // Verifica se a senha de confirmação é diferente da senha
+            if (formData.password !== formData.confirmPassword) {
+                setErrors((prevErrors) => ({ ...prevErrors, password: 'A senha de confirmação não corresponde à senha original.' }));
+                return;
+            }
+
+
+            // Chame a função createUser com os dados do formulário
+            const userId = await createUser(
+                formatedUsername,
+                formData.password,
+                formData.name,
+
+                formData.profilePic,
+                formData.bio,
+                birthDate,
+            );
+
+            console.log('Usuário criado com sucesso! ID:', userId);
+
+            // Redirecionamento após o sucesso do formulário
+            navigate('/');
+
+        } catch (error: any) {
+            console.error('Erro ao criar usuário:', error.message);
+            // Adicione lógica para lidar com o erro, se necessário
+        }
     };
 
 
@@ -166,6 +264,7 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
                         InputLabelProps={{ style: labelStyle }}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     />
+                    {errors.name && <Typography color="error" fontSize={12}>{errors.name}</Typography>}
                     <TextField
                         label="Nome de Usuário"
                         variant="filled"
@@ -178,6 +277,7 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
                         InputLabelProps={{ style: labelStyle }}
                         onChange={(e) => setFormData({ ...formData, username: e.target.value })}
                     />
+                    {errors.username && <Typography color="error" fontSize={12}>{errors.username}</Typography>}
                     <TextField
                         label="Data de Nascimento"
                         variant="filled"
@@ -190,6 +290,7 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
                         InputLabelProps={{ style: labelStyle }}
                         onChange={handleDateChange}
                     />
+                    {errors.birthDate && <Typography color="error" fontSize={12}>{errors.birthDate}</Typography>}
                     <TextField
                         label="Bio (máximo 150 caracteres)"
                         variant="filled"
@@ -232,6 +333,7 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
                             onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
                         />
                     </div>
+                    {errors.password && <Typography color="error" fontSize={12}>{errors.password}</Typography>}
                     <Button
                         type="submit"
                         variant="contained"
@@ -239,6 +341,7 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
                         fullWidth
                         sx={buttonStyle}
                         startIcon={<CheckIcon sx={{ '&:hover': { color: '#000' } }} />}
+                        onClick={handleFormSubmit}
                     >
                     </Button>
                 </form>

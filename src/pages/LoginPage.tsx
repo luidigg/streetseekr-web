@@ -3,7 +3,8 @@ import LoginPanel from '../components/LoginForm';
 import CreateAccountPanel from '../components/CreateAccountForm';
 import '../assets/styles/LoginPage.css';
 
-const images = ['./manhattan.jpg', './tokyo.jpg', './rio-de-janeiro.jpg', './copenhague.jpg', './sidney.jpg'];
+const images = ['./manhattan.jpg', './tokyo.jpg', './rio-de-janeiro.jpg', 
+'./copenhague.jpg', './sidney.jpg', './cape-town.jpg', './antartica.jpg'];
 
 const getRandomImage = () => {
   const randomIndex = Math.floor(Math.random() * images.length);
