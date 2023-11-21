@@ -178,6 +178,7 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
             // Verifica se o campo name está vazio
             if (formData.name.trim() === '') {
                 setErrors((prevErrors) => ({ ...prevErrors, name: 'O campo "Nome" não pode estar vazio.' }));
+                console.log('aaaaaaaaaaaaaaaaaaaaaaaaaa')
                 return;
             }
 

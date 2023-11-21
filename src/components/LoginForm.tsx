@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Container from '@mui/material/Container';
 import Paper from '@mui/material/Paper';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
+
+import { loginUser } from '../services/dataAcess/loginA';
+import { useNavigate } from 'react-router-dom';
 
 // Defina o tipo LoginPanelProps antes de usá-lo
 interface LoginPanelProps {
@@ -61,21 +64,86 @@ const buttonStyle = {
 };
 
 const LoginPanel: React.FC<LoginPanelProps> = ({ alternarComponente }) => {
+  const [formData, setFormData] = useState({
+    username: '',
+    password: '',
+  });
+
+  const [errors, setErrors] = useState({
+    username: '',
+    password: '',
+  });
+
+  const navigate = useNavigate();
+
+  const handleFormSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    try {
+      const arrname = '@' + formData.username;
+
+      // Zera os erros antes de cada submissão
+      setErrors({
+        username: '',
+        password: '',
+      });
+
+      // Verifica se o campo username está vazio
+      if (formData.username.trim() === '') {
+        setErrors((prevErrors) => ({ ...prevErrors, username: 'Insira um nome de usuário válido' }));
+        return;
+      }
+
+      // Verifica se o campo password está vazio
+      if (formData.password.trim() === '') {
+        setErrors((prevErrors) => ({ ...prevErrors, password: 'Insira uma senha válida' }));
+        return;
+      }
+
+      const result = await loginUser(arrname, formData.password);
+
+      if (result.success) {
+        // Login bem-sucedido! Faça algo, como redirecionar para a página principal.
+        console.log('Login bem-sucedido! ID:', result.userId);
+        // Redirecionamento após o sucesso do formulário
+        navigate('/');
+      } else {
+        // Exiba uma mensagem de erro, como:
+        console.error('Erro ao fazer login:', result.error);
+        const errorMSG = result.error !== undefined ? result.error : 'Ocorreu um erro desconhecido.';
+        setErrors((prevErrors) => ({ ...prevErrors, username: errorMSG }));
+        return;
+      }
+    } catch (error: any) {
+      console.error('Erro ao fazer login:', error.message);
+      setErrors((prevErrors) => ({ ...prevErrors, username: 'Ocorreu um erro desconhecido.' }));
+      return;
+    }
+  };
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, value } = e.target;
+    setFormData((prevFormData) => ({ ...prevFormData, [name]: value }));
+  };
+
   return (
     <Container maxWidth="xs">
       <Paper elevation={0} sx={paperStyle}>
         <Typography variant="h3" sx={entrarTxt}>
           Entrar
         </Typography>
-        <form>
+        <form onSubmit={handleFormSubmit}>
           <TextField
-            label="E-mail"
+            label="Nome de usuário"
             variant="filled"
             margin="normal"
             InputProps={{ disableUnderline: true }}
+            inputProps={{ maxLength: 30 }}
             fullWidth
-            required
             sx={inputStyle}
+            name="username"
+            value={formData.username}
+            onChange={handleInputChange}
           />
           <TextField
             label="Senha"
@@ -83,9 +151,12 @@ const LoginPanel: React.FC<LoginPanelProps> = ({ alternarComponente }) => {
             margin="normal"
             type="password"
             InputProps={{ disableUnderline: true }}
+            inputProps={{ maxLength: 30 }}
             fullWidth
-            required
             sx={inputStyle}
+            name="password"
+            value={formData.password}
+            onChange={handleInputChange}
           />
           <Button
             type="submit"
@@ -96,6 +167,8 @@ const LoginPanel: React.FC<LoginPanelProps> = ({ alternarComponente }) => {
           >
             Login
           </Button>
+          {errors.username && <Typography color="error" fontSize={14} marginTop={'5px'}>{errors.username}</Typography>}
+          {errors.password && <Typography color="error" fontSize={14} marginTop={'5px'}>{errors.password}</Typography>}
         </form>
         <p>
           Ainda não tem uma conta?{' '}
