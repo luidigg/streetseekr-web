@@ -4,20 +4,32 @@ import '../assets/styles/LeftBar.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSearch, faHome, faUser, faSignOutAlt, faCircleInfo } from '@fortawesome/free-solid-svg-icons';
 import SearchPopup from './FeedPopups/SearchPopup';
+import { logoutUser } from '../services/dataAcess/logoutA';
+import { useNavigate } from 'react-router-dom';
 
 interface LeftBarProps {
   scrollToTop: () => void;
 }
 
-const LeftBar = ({ scrollToTop }: LeftBarProps) => { // Corrigido o erro aqui
+const LeftBar = ({ scrollToTop }: LeftBarProps) => {
   const [isPopupVisible, setPopupVisible] = useState(false);
+  const navigate = useNavigate();
 
   const togglePopup = () => {
     setPopupVisible(!isPopupVisible);
   };
 
   const handleGoToHome = () => {
-    scrollToTop(); // Corrigido o erro aqui
+    scrollToTop();
+  };
+
+  const handleLogout = async () => {
+    try {
+      await logoutUser();
+      navigate('/login');
+    } catch (error) {
+      console.error("Ocorreu um erro inesperado: " + error);
+    }
   };
   
   return (
@@ -48,7 +60,7 @@ const LeftBar = ({ scrollToTop }: LeftBarProps) => { // Corrigido o erro aqui
           <span className="button-label">Suporte</span>
         </button>
         <hr />
-        <button>
+        <button onClick={handleLogout}>
           <FontAwesomeIcon className="button-icon" icon={faSignOutAlt} size="lg" />
           <span className="button-label">Logout</span>
         </button>

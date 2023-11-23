@@ -88,7 +88,7 @@ const PostModel: React.FC<PostProps> = ({ postid, userid, username, userpicUrl, 
           <div className='datetime-post'>{formattedDate}</div>
         </div>
         <div className='post-content'>{content}</div>
-        <img src={imageUrl} className='post-image' alt='Post Image' />
+        <img src={imageUrl} className='post-image' alt='Post' />
         <hr className='interaction-divisor' />
         <div className='post-actions'>
           <button className='like-button'>
@@ -106,7 +106,7 @@ const PostModel: React.FC<PostProps> = ({ postid, userid, username, userpicUrl, 
       </div>
     );
   }
-  else if (type == 'checkin') {
+  else if (type === 'checkin') {
     // Renderizar post de check-in
     return (
       <div className='post' onContextMenu={showContextMenu} onMouseLeave={hideContextMenu}>
@@ -120,7 +120,7 @@ const PostModel: React.FC<PostProps> = ({ postid, userid, username, userpicUrl, 
         </div>
 
         <div className='checkin-content'>
-          <img src={checkinArrow} />
+          <img src={checkinArrow} alt='' />
           <div className='checkin-div'>
             <p>Fez CHECK-IN em</p>
             <h3 className='checkin-place'>{place}</h3>
@@ -147,7 +147,4 @@ const PostModel: React.FC<PostProps> = ({ postid, userid, username, userpicUrl, 
 };
 
 export default PostModel;
-function useState(arg0: boolean): [any, any] {
-  throw new Error('Function not implemented.');
-}
 

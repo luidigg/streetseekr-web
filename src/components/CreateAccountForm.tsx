@@ -7,7 +7,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import CheckIcon from '@mui/icons-material/Check';
 
 import { IconButton } from '@mui/material';
-import { createUser } from '../services/dataAcess/createA';
+import { createUser, isValidEmail } from '../services/dataAcess/createA';
 import { useNavigate } from 'react-router-dom';
 
 const overlayStyle: React.CSSProperties = {
@@ -48,7 +48,7 @@ const inputStyle = {
             borderColor: 'transparent', // Altere a cor da borda do campo de texto
         },
         '&:hover fieldset': {
-            borderColor: '#FF9820', // Altere a cor da borda em hover
+            borderColor: '#505050', // Altere a cor da borda em hover
         },
         '&.Mui-focused fieldset': {
             borderColor: 'transparent', // Cor da borda quando em foco
@@ -121,6 +121,17 @@ function formatNumericDate(input: string): string {
     }
 }
 
+function isValidDate(date: Date): boolean {
+    if (!(date instanceof Date) || isNaN(date.getDate())) {
+      return false;
+    }
+  
+    // Verifica se o ano, mês e dia são diferentes de zero
+    const year = date.getFullYear();
+    const month = date.getMonth();
+    const day = date.getDate();
+    return year > 1900 && month >= 0 && month <= 11 && day !== 0;
+  }
 
 
 
@@ -131,18 +142,16 @@ function formatNumericDate(input: string): string {
 
 const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alternarComponente }) => {
     const [formData, setFormData] = useState({
-        username: '',
+        email: '',
         password: '',
         confirmPassword: '',
         name: '',
-        profilePic: '',
         bio: '',
-        location: '',
         birthDate: '',
     });
 
     const [errors, setErrors] = useState({
-        username: '',
+        email: '',
         password: '',
         name: '',
         birthDate: '',
@@ -164,12 +173,10 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
             // Adicione lógica para validar campos antes de chamar createUser, se necessário
             const isoFormattedDate = formData.birthDate.split('/').reverse().join('/');
             const birthDate = new Date(isoFormattedDate);
-            
-            const formatedUsername = '@' + formData.username;
 
             // Zera os erros antes de cada submissão
             setErrors({
-                username: '',
+                email: '',
                 password: '',
                 name: '',
                 birthDate: '',
@@ -178,28 +185,25 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
             // Verifica se o campo name está vazio
             if (formData.name.trim() === '') {
                 setErrors((prevErrors) => ({ ...prevErrors, name: 'O campo "Nome" não pode estar vazio.' }));
-                console.log('aaaaaaaaaaaaaaaaaaaaaaaaaa')
                 return;
             }
 
-            // Verifica se o username está vazio e atribui um valor padrão se necessário
-            if (formData.username.trim() === '') {
-                setErrors((prevErrors) => ({ ...prevErrors, username: 'O nome de usuário não pode estar vazio.' }));
+            // Verifica se o email está vazio e atribui um valor padrão se necessário
+            if (formData.email.trim() === '' || !isValidEmail(formData.email.trim())) {
+                setErrors((prevErrors) => ({ ...prevErrors, email: 'Insira um endereço de email válido.' }));
                 return;
             }
 
-            
+
             // NASCIMENTO
-            // Defina um intervalo razoável de 14 a 120 anos
-            const minAgeDate = new Date();
-            minAgeDate.setFullYear(minAgeDate.getFullYear() - 120);
-
+            
+            // idade mínima de 14 anos
             const maxAgeDate = new Date();
             maxAgeDate.setFullYear(maxAgeDate.getFullYear() - 13);
 
-            // se usuario > 120 anos
-            if (birthDate < minAgeDate) {
-                setErrors((prevErrors) => ({ ...prevErrors, birthDate: 'A data de nascimento não é válida' }));
+            // se não for inserida data OU usuario nasceu antes de 1901 (improvavel XD)
+            if (!isValidDate(birthDate)) {
+                setErrors((prevErrors) => ({ ...prevErrors, birthDate: 'Insira uma data de nascimento válida' }));
                 return;
             }
 
@@ -221,14 +225,18 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
                 return;
             }
 
+            if (formData.password.length < 6) {
+                setErrors((prevErrors) => ({ ...prevErrors, password: 'A senha deve conter no mínimo 6 caracteres.' }));
+                return;
+            }
+
 
             // Chame a função createUser com os dados do formulário
             const userId = await createUser(
-                formatedUsername,
+                formData.email,
                 formData.password,
-                formData.name,
 
-                formData.profilePic,
+                formData.name,
                 formData.bio,
                 birthDate,
             );
@@ -254,7 +262,7 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
                 <Typography variant="h3" sx={createAccountTxt}>Criar Conta</Typography>
                 <form onSubmit={handleFormSubmit}>
                     <TextField
-                        label="Nome"
+                        label="Nome de usuário"
                         variant="filled"
                         margin="normal"
                         fullWidth
@@ -262,23 +270,25 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
                         sx={inputStyle}
                         value={formData.name}
                         InputProps={{ disableUnderline: true }}
+                        inputProps={{ maxLength: 30 }}
                         InputLabelProps={{ style: labelStyle }}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     />
                     {errors.name && <Typography color="error" fontSize={12}>{errors.name}</Typography>}
                     <TextField
-                        label="Nome de Usuário"
+                        label="Email"
                         variant="filled"
                         margin="normal"
                         fullWidth
                         required
                         sx={inputStyle}
-                        value={formData.username}
+                        value={formData.email}
                         InputProps={{ disableUnderline: true }}
+                        inputProps={{ maxLength: 30 }}
                         InputLabelProps={{ style: labelStyle }}
-                        onChange={(e) => setFormData({ ...formData, username: e.target.value })}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     />
-                    {errors.username && <Typography color="error" fontSize={12}>{errors.username}</Typography>}
+                    {errors.email && <Typography color="error" fontSize={12}>{errors.email}</Typography>}
                     <TextField
                         label="Data de Nascimento"
                         variant="filled"
@@ -288,6 +298,7 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
                         sx={inputStyle}
                         value={formData.birthDate}
                         InputProps={{ disableUnderline: true }}
+                        inputProps={{ maxLength: 30 }}
                         InputLabelProps={{ style: labelStyle }}
                         onChange={handleDateChange}
                     />
@@ -299,10 +310,10 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
                         fullWidth
                         multiline
                         rows={2}
-                        inputProps={{ maxLength: 150 }}
                         sx={inputStyle}
                         value={formData.bio}
                         InputProps={{ disableUnderline: true }}
+                        inputProps={{ maxLength: 150 }}
                         InputLabelProps={{ style: labelStyle }}
                         onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
                     />
@@ -317,6 +328,7 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
                             sx={{ ...inputStyle, ...inputStylePassword }}
                             value={formData.password}
                             InputProps={{ disableUnderline: true }}
+                            inputProps={{ maxLength: 30 }}
                             InputLabelProps={{ style: labelStylePass }}
                             onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                         />
@@ -330,6 +342,7 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
                             sx={{ ...inputStyle, ...inputStylePassword }}
                             value={formData.confirmPassword}
                             InputProps={{ disableUnderline: true }}
+                            inputProps={{ maxLength: 30 }}
                             InputLabelProps={{ style: labelStylePass }}
                             onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
                         />

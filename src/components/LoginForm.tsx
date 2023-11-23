@@ -7,6 +7,7 @@ import Typography from '@mui/material/Typography';
 
 import { loginUser } from '../services/dataAcess/loginA';
 import { useNavigate } from 'react-router-dom';
+import { isValidEmail } from '../services/dataAcess/createA';
 
 // Defina o tipo LoginPanelProps antes de usá-lo
 interface LoginPanelProps {
@@ -26,6 +27,12 @@ const inputStyle = {
   borderRadius: 4,
   color: '#FF9820',
   background: 'white',
+  '& .MuiInputLabel-root': {
+    color: '#505050', // Cor padrão do rótulo
+  },
+  '& .MuiInputLabel-root.Mui-focused': {
+    color: '#505050', // Cor do rótulo quando o campo está em foco
+  },
   '& .MuiOutlinedInput-root': {
     '& fieldset': {
       borderColor: 'transparent',
@@ -34,7 +41,7 @@ const inputStyle = {
       borderColor: '#FF9820',
     },
     '&.Mui-focused fieldset': {
-      borderColor: 'transparent',
+      borderColor: '#FF9820',
     },
   },
 };
@@ -65,13 +72,12 @@ const buttonStyle = {
 
 const LoginPanel: React.FC<LoginPanelProps> = ({ alternarComponente }) => {
   const [formData, setFormData] = useState({
-    username: '',
+    email: '',
     password: '',
   });
 
   const [errors, setErrors] = useState({
-    username: '',
-    password: '',
+    errbox: '',
   });
 
   const navigate = useNavigate();
@@ -80,44 +86,36 @@ const LoginPanel: React.FC<LoginPanelProps> = ({ alternarComponente }) => {
     e.preventDefault();
 
     try {
-      const arrname = '@' + formData.username;
-
       // Zera os erros antes de cada submissão
       setErrors({
-        username: '',
-        password: '',
+        errbox: '',
       });
 
-      // Verifica se o campo username está vazio
-      if (formData.username.trim() === '') {
-        setErrors((prevErrors) => ({ ...prevErrors, username: 'Insira um nome de usuário válido' }));
+      // Verifica se o campo email está vazio
+      if (formData.email.trim() === '' || !isValidEmail(formData.email.trim())) {
+        setErrors((prevErrors) => ({ ...prevErrors, email: 'Insira um email válido' }));
         return;
       }
 
       // Verifica se o campo password está vazio
       if (formData.password.trim() === '') {
-        setErrors((prevErrors) => ({ ...prevErrors, password: 'Insira uma senha válida' }));
+        setErrors((prevErrors) => ({ ...prevErrors, password: 'Insira a senha' }));
         return;
       }
 
-      const result = await loginUser(arrname, formData.password);
+      // Chama a função loginUser
+      const user = await loginUser(formData.email, formData.password);
 
-      if (result.success) {
-        // Login bem-sucedido! Faça algo, como redirecionar para a página principal.
-        console.log('Login bem-sucedido! ID:', result.userId);
-        // Redirecionamento após o sucesso do formulário
+      if (user) {
+        console.log('Login bem-sucedido! ID:', user.uid);
         navigate('/');
-      } else {
-        // Exiba uma mensagem de erro, como:
-        console.error('Erro ao fazer login:', result.error);
-        const errorMSG = result.error !== undefined ? result.error : 'Ocorreu um erro desconhecido.';
-        setErrors((prevErrors) => ({ ...prevErrors, username: errorMSG }));
-        return;
+      } 
+      else {
+        setErrors((prevErrors) => ({ ...prevErrors, email: 'Credenciais inválidas (?)' }));
       }
     } catch (error: any) {
       console.error('Erro ao fazer login:', error.message);
-      setErrors((prevErrors) => ({ ...prevErrors, username: 'Ocorreu um erro desconhecido.' }));
-      return;
+      setErrors((prevErrors) => ({ ...prevErrors, email: 'Credenciais inválidas' }));
     }
   };
 
@@ -134,15 +132,15 @@ const LoginPanel: React.FC<LoginPanelProps> = ({ alternarComponente }) => {
         </Typography>
         <form onSubmit={handleFormSubmit}>
           <TextField
-            label="Nome de usuário"
+            label="Email"
             variant="filled"
             margin="normal"
             InputProps={{ disableUnderline: true }}
             inputProps={{ maxLength: 30 }}
             fullWidth
             sx={inputStyle}
-            name="username"
-            value={formData.username}
+            name="email"
+            value={formData.email}
             onChange={handleInputChange}
           />
           <TextField
@@ -167,8 +165,7 @@ const LoginPanel: React.FC<LoginPanelProps> = ({ alternarComponente }) => {
           >
             Login
           </Button>
-          {errors.username && <Typography color="error" fontSize={14} marginTop={'5px'}>{errors.username}</Typography>}
-          {errors.password && <Typography color="error" fontSize={14} marginTop={'5px'}>{errors.password}</Typography>}
+          {errors.errbox && <Typography color="error" fontSize={14} marginTop={'5px'}>{errors.errbox}</Typography>}
         </form>
         <p>
           Ainda não tem uma conta?{' '}

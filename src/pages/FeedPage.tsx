@@ -9,6 +9,9 @@ import LeftBar from '../components/LeftBarModel';
 import RightBar from '../components/RightBarModel';
 import CheckInPopup from '../components/FeedPopups/LocationPostPopup';
 import PhotoPopup from '../components/FeedPopups/PhotoPostPopup';
+import { getAuth, onAuthStateChanged } from "firebase/auth";
+import { useNavigate } from 'react-router-dom';
+
 
 const examplePic = 'https://plus.college.indiana.edu/images/profiles/profiles-768x768/assistant.jpg';
 const examplePicLarge = 'https://i0.wp.com/www.eurodicas.com.br/wp-content/uploads/2018/03/tudo-sobre-a-dinamarca-2.jpg?fit=1360%2C907&ssl=1';
@@ -19,7 +22,7 @@ const posts = [
     type: 'text',
     postid: 'abc123',
     username: 'João Santos',
-    userid: '@jorgesantos',
+
     place: 'Lisboa, Portugal',
     userpicUrl: 'URL_da_imagem_de_perfil_1',
     content: 'Primeira postagem no feed!',
@@ -30,7 +33,7 @@ const posts = [
     type: 'text',
     postid: 'abcJUAN',
     username: 'Paulo Gomes',
-    userid: '@jorgesantos',
+
     place: 'Lisboa, Portugal',
     userpicUrl: 'URL_da_imagem_de_perfil_2',
     content: 'Outra postagem interessante. Mas dessa vez com mais linhas. Tipo, bastante linhas. Este código atualizado deve renderizar postagens de texto curto e postagens com fotos, aplicando estilos CSS apropriados. Certifique-se de fornecer as URLs reais das imagens de perfil e das imagens das postagens.',
@@ -41,7 +44,7 @@ const posts = [
     type: 'photo',
     postid: 'abc910',
     username: 'Irmão do João',
-    userid: '@jorgesantos',
+
     place: 'Lisboa, Portugal',
     userpicUrl: 'URL_da_imagem_de_perfil_3',
     content: 'Uma foto incrível!',
@@ -53,7 +56,6 @@ const posts = [
     type: 'checkin',
     postid: 'abc910',
     username: 'Gustavo',
-    userid: '@jorgesantos',
     place: 'Lisboa, Portugal',
     userpicUrl: 'URL_da_imagem_de_perfil_3',
     content: 'Uma foto incrível!',
@@ -70,6 +72,21 @@ const FeedPage: React.FC = () => {
   const [feed, setFeed] = useState(posts);
   const [isCheckInPopupOpen, setIsCheckInPopupOpen] = useState(false);
   const [isPhotoPopupOpen, setIsPhotoPopupOpen] = useState(false);
+  const navigate = useNavigate();
+  const auth = getAuth();
+
+  // Verifica se há um usuário autenticado
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        navigate('/login');
+      }
+    });
+
+    return () => unsubscribe();
+  }, [auth, navigate]);
+
+  
 
   const openCheckInPopup = () => {
     setIsCheckInPopupOpen(true);
@@ -99,7 +116,6 @@ const FeedPage: React.FC = () => {
       type: 'text',
       postid: 'abc123',
       username: 'current_user',
-      userid: '@dousuario',
       place: 'Lisboa, Portugal',
       userpicUrl: examplePic, // Use a URL real da imagem de perfil
       content: newPost,
@@ -120,7 +136,7 @@ const FeedPage: React.FC = () => {
         </div>
         <div className='feed-container'>
           <div className='post-input'>
-            <img src={examplePic} className='publish-profile-pic' />
+            <img src={examplePic} className='publish-profile-pic' alt='profile' />
             <input
               type='text'
               maxLength={300}
@@ -143,7 +159,7 @@ const FeedPage: React.FC = () => {
                 key={post.id}
                 postid={post.postid}
                 username={post.username}
-                userid={post.userid}
+                userid={''}
                 place={post.place}
                 userpicUrl={examplePic} // Certifique-se de que userpicUrl seja definido corretamente
                 content={post.content}
