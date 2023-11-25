@@ -13,7 +13,6 @@ import checkinArrow  from '../assets/images/checkin-arrow.png';
 interface PostProps {
   postid: string;
   username: string;
-  userid: string;
   userpicUrl: string;
   place: string;
   content: string;
@@ -22,7 +21,7 @@ interface PostProps {
   datetime: Date;
 }
 
-const PostModel: React.FC<PostProps> = ({ postid, userid, username, userpicUrl, content, type, imageUrl, place, datetime }) => {
+const PostModel: React.FC<PostProps> = ({ postid, username, userpicUrl, content, type, imageUrl, place, datetime }) => {
   const formattedDate = format(datetime, "dd/MM/yyyy HH:mm", { locale: ptBR });
 
   const [contextMenuVisible, setContextMenuVisible] = React.useState(false);
@@ -54,7 +53,7 @@ const PostModel: React.FC<PostProps> = ({ postid, userid, username, userpicUrl, 
           <img src={userpicUrl} className='profile-pic-post' alt='Profile Pic' />
           <div className='post-username'>
             {username}
-            <span className='user-id'>{userid}</span>
+            <span className='user-id'>{place}</span>
           </div>
           <div className='datetime-post'>{formattedDate}</div>
         </div>
@@ -83,7 +82,7 @@ const PostModel: React.FC<PostProps> = ({ postid, userid, username, userpicUrl, 
           <img src={userpicUrl} className='profile-pic-post' alt='Profile Pic' />
           <div className='post-username'>
             {username}
-            <span className='user-id'>{userid}</span>
+            <span className='user-id'>{place}</span>
           </div>
           <div className='datetime-post'>{formattedDate}</div>
         </div>
@@ -114,7 +113,7 @@ const PostModel: React.FC<PostProps> = ({ postid, userid, username, userpicUrl, 
           <img src={userpicUrl} className='profile-pic-post' alt='Profile Pic' />
           <div className='post-username'>
             {username}
-            <span className='user-id'>{userid}</span>
+            <span className='user-id'>{place}</span>
           </div>
           <div className='datetime-post'>{formattedDate}</div>
         </div>

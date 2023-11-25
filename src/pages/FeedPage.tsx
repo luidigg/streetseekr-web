@@ -11,6 +11,8 @@ import CheckInPopup from '../components/FeedPopups/LocationPostPopup';
 import PhotoPopup from '../components/FeedPopups/PhotoPostPopup';
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { useNavigate } from 'react-router-dom';
+import ProfileHeader from '../components/Profile/ProfileHeader';
+
 
 
 const examplePic = 'https://plus.college.indiana.edu/images/profiles/profiles-768x768/assistant.jpg';
@@ -23,7 +25,7 @@ const posts = [
     postid: 'abc123',
     username: 'João Santos',
 
-    place: 'Lisboa, Portugal',
+    place: 'Moscow, Russia',
     userpicUrl: 'URL_da_imagem_de_perfil_1',
     content: 'Primeira postagem no feed!',
     datetime: new Date('2023-10-31T10:00:00'), // Exemplo de data e hora
@@ -45,7 +47,7 @@ const posts = [
     postid: 'abc910',
     username: 'Irmão do João',
 
-    place: 'Lisboa, Portugal',
+    place: 'Tokyo, Japao',
     userpicUrl: 'URL_da_imagem_de_perfil_3',
     content: 'Uma foto incrível!',
     imageUrl: 'URL_da_imagem_da_postagem_1',
@@ -72,6 +74,7 @@ const FeedPage: React.FC = () => {
   const [feed, setFeed] = useState(posts);
   const [isCheckInPopupOpen, setIsCheckInPopupOpen] = useState(false);
   const [isPhotoPopupOpen, setIsPhotoPopupOpen] = useState(false);
+  const [contentToShow, setContentToShow] = useState('feed');
   const navigate = useNavigate();
   const auth = getAuth();
 
@@ -86,7 +89,6 @@ const FeedPage: React.FC = () => {
     return () => unsubscribe();
   }, [auth, navigate]);
 
-  
 
   const openCheckInPopup = () => {
     setIsCheckInPopupOpen(true);
@@ -126,49 +128,60 @@ const FeedPage: React.FC = () => {
     setFeed([newPostObject, ...feed]);
     setNewPost('');
   };
+  
 
   return (
     <>
       <Navbar />
       <div className='main-container'>
         <div className='left-bar-div'>
-          <LeftBar scrollToTop={scrollToTop} />
+          <LeftBar scrollToTop={scrollToTop} setContentToShow={setContentToShow} />
         </div>
         <div className='feed-container'>
-          <div className='post-input'>
-            <img src={examplePic} className='publish-profile-pic' alt='profile' />
-            <input
-              type='text'
-              maxLength={300}
-              placeholder="Onde você está agora?"
-              value={newPost}
-              onChange={handleNewPostChange}
-            />
-          </div>
-          <div className='post-options'>
-            <div>
-              <FontAwesomeIcon className='option-icon' icon={faImage} size="lg" onClick={openPhotoPopup} />
-              <FontAwesomeIcon className='option-icon' icon={faLocationDot} size='lg' onClick={openCheckInPopup} />
+          {contentToShow === 'profile' && (
+            <div className='profile-container'>
+              <ProfileHeader user={''} />
             </div>
-            <button onClick={handlePostSubmit}>Postar</button>
-          </div>
-          <hr style={{ border: 'solid 1px #3e1c0a', width: '100%' }} />
-          <div className='post-list' ref={feedPageRef}>
-            {feed.map((post) => (
-              <PostModel
-                key={post.id}
-                postid={post.postid}
-                username={post.username}
-                userid={''}
-                place={post.place}
-                userpicUrl={examplePic} // Certifique-se de que userpicUrl seja definido corretamente
-                content={post.content}
-                type={post.type}
-                imageUrl={examplePicLarge} // Certifique-se de que imageUrl seja definido corretamente
-                datetime={post.datetime}
-              />
-            ))}
-          </div>
+          )}
+
+          {contentToShow === 'feed' && (
+            <>
+              <div className='post-input'>
+                <img src={examplePic} className='publish-profile-pic' alt='profile' />
+                <input
+                  type='text'
+                  maxLength={300}
+                  placeholder="Onde você está agora?"
+                  value={newPost}
+                  onChange={handleNewPostChange}
+                />
+              </div>
+              <div className='post-options'>
+                <div>
+                  <FontAwesomeIcon className='option-icon' icon={faImage} size="lg" onClick={openPhotoPopup} />
+                  <FontAwesomeIcon className='option-icon' icon={faLocationDot} size='lg' onClick={openCheckInPopup} />
+                </div>
+                <button onClick={handlePostSubmit}>Postar</button>
+              </div>
+              <hr style={{ border: 'solid 1px #3e1c0a', width: '100%' }} />
+              <div className='post-list' ref={feedPageRef}>
+                {feed.map((post) => (
+                  <PostModel
+                    key={post.id}
+                    postid={post.postid}
+                    username={post.username}
+                    place={post.place}
+                    userpicUrl={examplePic} // Certifique-se de que userpicUrl seja definido corretamente
+                    content={post.content}
+                    type={post.type}
+                    imageUrl={examplePicLarge} // Certifique-se de que imageUrl seja definido corretamente
+                    datetime={post.datetime}
+                  />
+                ))}
+              </div>
+            </>
+          )}
+
         </div>
         <div className='right-bar-div'>
           <RightBar />

@@ -9,9 +9,10 @@ import { useNavigate } from 'react-router-dom';
 
 interface LeftBarProps {
   scrollToTop: () => void;
+  setContentToShow: (content: string) => void;
 }
 
-const LeftBar = ({ scrollToTop }: LeftBarProps) => {
+const LeftBar = ({ scrollToTop, setContentToShow }: LeftBarProps) => {
   const [isPopupVisible, setPopupVisible] = useState(false);
   const navigate = useNavigate();
 
@@ -20,6 +21,12 @@ const LeftBar = ({ scrollToTop }: LeftBarProps) => {
   };
 
   const handleGoToHome = () => {
+    setContentToShow('feed');
+    scrollToTop();
+  };
+
+  const showUserProfile = () => {
+    setContentToShow('profile');
     scrollToTop();
   };
 
@@ -36,7 +43,7 @@ const LeftBar = ({ scrollToTop }: LeftBarProps) => {
     <div className='left-bar'>
       <img src='https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?cs=srgb&dl=pexels-pixabay-220453.jpg&fm=jpg' alt='Profile' className='profile-pic' />
       <div className='account-info'>
-        <h3>Jair Xandão</h3>
+        <h3>Daniel Rosário</h3>
         <p>@jairrosario</p>
       </div>
       <div className='buttons'>
@@ -50,7 +57,7 @@ const LeftBar = ({ scrollToTop }: LeftBarProps) => {
           <span className="button-label">Pesquisar</span>
         </button>
         <hr />
-        <button>
+        <button onClick={showUserProfile}>
           <FontAwesomeIcon className="button-icon" icon={faUser} size="lg" />
           <span className="button-label">Meu Perfil</span>
         </button>

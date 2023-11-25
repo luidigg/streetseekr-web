@@ -7,7 +7,7 @@ import CloseIcon from '@mui/icons-material/Close';
 import CheckIcon from '@mui/icons-material/Check';
 
 import { IconButton } from '@mui/material';
-import { createUser, isValidEmail } from '../services/dataAcess/createA';
+import { createUser, isValidEmail } from '../../services/dataAcess/createA';
 import { useNavigate } from 'react-router-dom';
 
 const overlayStyle: React.CSSProperties = {

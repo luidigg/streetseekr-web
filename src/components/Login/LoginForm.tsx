@@ -5,9 +5,9 @@ import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 
-import { loginUser } from '../services/dataAcess/loginA';
+import { loginUser } from '../../services/dataAcess/loginA';
 import { useNavigate } from 'react-router-dom';
-import { isValidEmail } from '../services/dataAcess/createA';
+import { isValidEmail } from '../../services/dataAcess/createA';
 
 // Defina o tipo LoginPanelProps antes de usá-lo
 interface LoginPanelProps {
