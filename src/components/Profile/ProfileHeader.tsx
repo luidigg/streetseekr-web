@@ -4,8 +4,6 @@ import '../../assets/styles/ProfileHeader.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLocationDot } from '@fortawesome/free-solid-svg-icons';
 import PostModel from '../PostModel';
-import { doc, getDoc } from 'firebase/firestore';
-import { db } from '../../firebase';
 import { fetchUserData } from '../../services/actions/userUtils';
 
 interface ProfileHeaderProps {

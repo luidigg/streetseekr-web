@@ -1,6 +1,6 @@
-import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
+import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth, db, storage } from "../../firebase";
-import { collection, addDoc, doc, setDoc } from "firebase/firestore";
+import { doc, setDoc } from "firebase/firestore";
 import { getDownloadURL, ref } from "firebase/storage";
 
 const defaultProfilePicPath = "profilePics/default-profile-pic.jpg";
@@ -36,7 +36,7 @@ export const createUser = async (
 
     // Adiciona informações adicionais ao Firestore
     const userDocRef = doc(db, 'users', uid);
-    const newUser = await setDoc(userDocRef, {
+    await setDoc(userDocRef, {
       name,
       email,
       bio,
@@ -59,6 +59,6 @@ export const createUser = async (
 
 // Função de validação de e-mail
 export function isValidEmail(email: string): boolean {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const emailRegex = /^[^\s@]+@[^\s@]+\.(com|net|org|gov|edu|mil|[a-z]{2,})$/i;
   return emailRegex.test(email);
 }

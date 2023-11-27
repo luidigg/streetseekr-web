@@ -248,6 +248,8 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
 
         } catch (error: any) {
             console.error('Erro ao criar usuário:', error.message);
+            setErrors((prevErrors) => ({ ...prevErrors, password: 'Ocorreu um erro desconhecido: ' + error.message }));
+            return;
             // Adicione lógica para lidar com o erro, se necessário
         }
     };
