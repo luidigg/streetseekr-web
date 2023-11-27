@@ -1,6 +1,11 @@
 import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
-import { auth, db } from "../../firebase";
-import { collection, addDoc } from "firebase/firestore";
+import { auth, db, storage } from "../../firebase";
+import { collection, addDoc, doc, setDoc } from "firebase/firestore";
+import { getDownloadURL, ref } from "firebase/storage";
+
+const defaultProfilePicPath = "profilePics/default-profile-pic.jpg";
+const defaultCoverPicPath = "coverPics/default-cover-pic.jpg";
+
 
 // Função de criação de conta
 export const createUser = async (
@@ -9,12 +14,11 @@ export const createUser = async (
   name: string,
   bio: string,
   birthDate: Date,
-  
-  profilePic: string = '',
+
   checkinNumber: number = 0,
   location: string = '',
 ) => {
-  
+
   try {
     // Cria o usuário no Firebase Authentication
     const authUserCredential = await createUserWithEmailAndPassword(
@@ -23,25 +27,30 @@ export const createUser = async (
       password
     );
 
+    // Obter URL de download da imagem padrão
+    const profilePic = await getDownloadURL(ref(storage, defaultProfilePicPath));
+    const coverPic = await getDownloadURL(ref(storage, defaultCoverPicPath));
+
     // Obtenha o ID do usuário criado
-    const userId = authUserCredential.user.uid;
+    const uid = authUserCredential.user.uid;
 
     // Adiciona informações adicionais ao Firestore
-    const userRef = collection(db, "users");
-    const newUser = await addDoc(userRef, {
-      userId,
+    const userDocRef = doc(db, 'users', uid);
+    const newUser = await setDoc(userDocRef, {
+      name,
       email,
       bio,
       birthDate,
-      
+
       profilePic,
+      coverPic,
       checkinNumber,
       location
     });
 
-    console.log("Usuário criado com sucesso:", newUser.id);
-    return newUser.id;
-  
+    console.log("Usuário criado com sucesso:", uid);
+    return uid;
+
   } catch (error: any) {
     console.error("Erro ao criar usuário:", error.message);
     throw error;

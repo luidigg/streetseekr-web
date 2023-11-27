@@ -1,10 +1,14 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Paper from '@mui/material/Paper';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
 import { Input, Button } from '@mui/material';
 
 import '../../assets/styles/PopupStyles.css';
+import useAuth from '../../services/actions/useAuth';
+import { fetchUserData } from '../../services/actions/userUtils';
+import { collection, addDoc } from 'firebase/firestore';
+import { db } from '../../firebase';
 
 const overlayStyle = {
   position: 'fixed' as 'fixed', // Corrigir o tipo da propriedade position
@@ -74,16 +78,54 @@ type CheckInPopupProps = {
 const CheckInPopup: React.FC<CheckInPopupProps> = ({ togglePopup }) => {
   const [checkInText, setCheckInText] = useState<string>('');
 
+  ////////////////////////////////////////////////
+  // UID para acessar o perfil próprio do usuário
+  const { currentUser, signout } = useAuth();
+  const userUID = currentUser?.uid as string;
+
+  // Função para obtenção dos dados do usuário em objeto 'userData'
+  const [userData, setUserData] = useState<any>(null);
+  useEffect(() => {
+    const fetchData = async () => {
+      const data = await fetchUserData(userUID);
+      if (data) {
+        setUserData(data);
+      }
+    };
+
+    fetchData();
+  }, [userUID]);
+  ///////////////////////////////////////////////
+
+
+
   const handleCheckInTextChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const text = e.target.value;
     setCheckInText(text);
   };
 
-  const handleCheckInSubmit = () => {
-    // Handle the check-in submission here
-    // You can send the check-in text to your server or perform any other necessary actions.
-    console.log(`Check-in text: ${checkInText}`);
-    // Close the popup
+  const handlePostSubmit = async () => {
+
+    const checkinPostData = {
+      userID: userUID,
+      username: userData?.name || 'anonymous',
+      userpicUrl: userData?.profilePic || '/default-profile-pic.jpg',
+      datetime: new Date(),
+      likes: 0,
+
+      type: 'checkin',
+      place: checkInText,
+    }
+
+    try {
+      const postsCollectionRef = collection(db, 'posts');
+      const docRef = await addDoc(postsCollectionRef, checkinPostData);
+      console.log('Post adicionado com sucesso. ID do documento:', docRef.id);
+    } catch (error) {
+      console.error('Erro ao adicionar post:', error);
+    }
+
+    // Feche o popup
     togglePopup();
   };
 
@@ -104,9 +146,9 @@ const CheckInPopup: React.FC<CheckInPopupProps> = ({ togglePopup }) => {
             onChange={handleCheckInTextChange}
             disableUnderline={true}
           />
-        <Button onClick={handleCheckInSubmit} style={checkInButtonStyle}>
-          Publicar
-        </Button>
+          <Button onClick={handlePostSubmit} style={checkInButtonStyle}>
+            Publicar
+          </Button>
         </div>
       </Paper>
     </div>

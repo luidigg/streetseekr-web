@@ -4,6 +4,22 @@
     max-height: 92vh;
 }
 
+.square p {
+    margin: 0;
+    color: #afafaf;
+}
+
+.user-posts p {
+    color: #ffffff !important;
+}
+
+.square h1 {
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
 .profile-header {
     position: relative;
     text-align: left;
@@ -34,21 +50,50 @@
     z-index: 1;
 }
 
+.social {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.checkin-container p {
+    font-size: 17px;
+    color: white;
+}
+
+.checkin-num {
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+    margin-top: -5px;
+}
+
+.checkin-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 1.5%; /*40% = centralize*/
+    border: solid white 2px;
+    border-radius: 10px;
+    padding: 0 10px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+}
+
 .edit-profile-btn {
     height: 30px;
     width: 110px;
     border-radius: 20px;
-    border: 2px orange solid;
+    border: none;
     background-color: transparent;
-    color: orange;
-    transition: transform 0.3s, box-shadow 0.3s;
+    color: white;
+    transition: all 0.2s;
     cursor: pointer;
-    margin: 0;
+    margin: 20px 0 0 0;
 }
 
 .edit-profile-btn:hover {
-    transform: scale(0.95);
-    box-shadow: 0 0 10px rgba(255, 165, 0, 0.5);
+    transform: scale(1.2);
 }
 
 .info-box {
@@ -71,6 +116,7 @@
 .user-details {
     display: flex;
     width: 100%;
+    margin-top: -30px;
 }
 
 .left-section {
@@ -79,18 +125,6 @@
 
 .right-section {
     text-align: right;
-}
-
-h1 {
-    font-size: 1.5rem;
-    margin-top: 0;
-    margin-bottom: 8px;
-    color: #ffffff;
-}
-
-p {
-    margin: 0;
-    color: #afafaf;
 }
 
 .profile-actions {

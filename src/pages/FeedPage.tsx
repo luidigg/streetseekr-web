@@ -12,11 +12,28 @@ import PhotoPopup from '../components/FeedPopups/PhotoPostPopup';
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { useNavigate } from 'react-router-dom';
 import ProfileHeader from '../components/Profile/ProfileHeader';
-
-
+import useAuth from '../services/actions/useAuth';
+import { fetchUserData } from '../services/actions/userUtils';
+import { collection, addDoc, getDocs, query, where } from 'firebase/firestore';
+import { db } from '../firebase';
 
 const examplePic = 'https://plus.college.indiana.edu/images/profiles/profiles-768x768/assistant.jpg';
 const examplePicLarge = 'https://i0.wp.com/www.eurodicas.com.br/wp-content/uploads/2018/03/tudo-sobre-a-dinamarca-2.jpg?fit=1360%2C907&ssl=1';
+
+
+interface BasePost {
+  type: string;
+  userID: string;
+  username: string;
+  userpicUrl: string;
+  datetime: Date;
+  likes: number;
+
+  text?: string;
+  imageUrl?: string;
+  place?: string;
+}
+
 
 const posts = [
   {
@@ -78,17 +95,12 @@ const FeedPage: React.FC = () => {
   const navigate = useNavigate();
   const auth = getAuth();
 
-  // Verifica se há um usuário autenticado
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (!user) {
-        navigate('/login');
-      }
-    });
-
-    return () => unsubscribe();
-  }, [auth, navigate]);
-
+  ///////////////
+  // Funções de renderização básicas
+  //////////////
+  const handleNewPostChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setNewPost(e.target.value);
+  };
 
   const openCheckInPopup = () => {
     setIsCheckInPopupOpen(true);
@@ -105,30 +117,68 @@ const FeedPage: React.FC = () => {
       feedPageRef.current.scrollTop = 0;
     }
   }
+  ///////////////////////
 
-  const handleNewPostChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setNewPost(e.target.value);
-  };
 
-  const handlePostSubmit = () => {
-    if (newPost.trim() === '') return;
 
-    const newPostObject = {
-      id: 4,
-      type: 'text',
-      postid: 'abc123',
-      username: 'current_user',
-      place: 'Lisboa, Portugal',
-      userpicUrl: examplePic, // Use a URL real da imagem de perfil
-      content: newPost,
-      datetime: new Date(), // Use a data atual
-      imageUrl: undefined, // Defina imageUrl como undefined para posts de texto
+  ///////////////
+  // Funções de acesso a dados
+  //////////////
+
+  // UID para acessar o perfil próprio do usuário
+  const { currentUser, signout } = useAuth();
+  const userUID = currentUser?.uid as string;
+
+  // Função para obtenção dos dados do usuário em objeto 'userData'
+  const [userData, setUserData] = useState<any>(null);
+  useEffect(() => {
+    const fetchData = async () => {
+      const data = await fetchUserData(userUID);
+      if (data) {
+        setUserData(data);
+      }
     };
 
-    setFeed([newPostObject, ...feed]);
+    fetchData();
+  }, [userUID]);
+
+  // Função de logout
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (!user) {
+        navigate('/login');
+      }
+    });
+    return () => unsubscribe();
+  }, [navigate]);
+
+
+  // Função de postagem
+  const handlePostSubmit = async () => {
+    if (newPost.trim() === '') return;
+
+    const textPostData: BasePost = {
+      userID: userUID,
+      username: userData?.name || 'anonymous',
+      userpicUrl: userData?.profilePic || '/default-profile-pic.jpg',
+      datetime: new Date(),
+      likes: 0,
+
+      type: 'text',
+      text: newPost,
+    };
+
+    try {
+      const postsCollectionRef = collection(db, 'posts');
+      const docRef = await addDoc(postsCollectionRef, textPostData);
+      console.log('Post adicionado com sucesso. ID do documento:', docRef.id);
+    } catch (error) {
+      console.error('Erro ao adicionar post:', error);
+    }
+
     setNewPost('');
   };
-  
+
 
   return (
     <>
@@ -138,16 +188,16 @@ const FeedPage: React.FC = () => {
           <LeftBar scrollToTop={scrollToTop} setContentToShow={setContentToShow} />
         </div>
         <div className='feed-container'>
-          {contentToShow === 'profile' && (
+          {contentToShow === 'profile' && currentUser && (
             <div className='profile-container'>
-              <ProfileHeader user={''} />
+              <ProfileHeader user={userUID} />
             </div>
           )}
 
           {contentToShow === 'feed' && (
             <>
               <div className='post-input'>
-                <img src={examplePic} className='publish-profile-pic' alt='profile' />
+                <img src={userData?.profilePic || examplePic} className='publish-profile-pic' alt='profile' />
                 <input
                   type='text'
                   maxLength={300}
