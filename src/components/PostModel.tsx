@@ -11,17 +11,20 @@ import '../assets/styles/PostModel.css'; // Importe o arquivo de estilos
 import checkinArrow  from '../assets/images/checkin-arrow.png';
 
 interface PostProps {
+  type: string; // 'type' para indicar o tipo de post
+
   postid: string;
   username: string;
   userpicUrl: string;
-  place: string;
-  content: string;
-  type: string; // Adicione uma propriedade 'type' para indicar o tipo de post
-  imageUrl?: string; // URL da imagem (opcional) para postagens com foto
   datetime: Date;
+  likes: number;
+  
+  place?: string;
+  text?: string;
+  imageUrl?: string; // URL da imagem (opcional) para postagens com foto
 }
 
-const PostModel: React.FC<PostProps> = ({ postid, username, userpicUrl, content, type, imageUrl, place, datetime }) => {
+const PostModel: React.FC<PostProps> = ({ postid, username, userpicUrl, text, type, imageUrl, place, datetime, likes }) => {
   const formattedDate = format(datetime, "dd/MM/yyyy HH:mm", { locale: ptBR });
 
   const [contextMenuVisible, setContextMenuVisible] = React.useState(false);
@@ -57,7 +60,7 @@ const PostModel: React.FC<PostProps> = ({ postid, username, userpicUrl, content,
           </div>
           <div className='datetime-post'>{formattedDate}</div>
         </div>
-        <div className='post-content'>{content}</div>
+        <div className='post-content'>{text}</div>
         <hr className='interaction-divisor' />
         <div className='post-actions'>
           <button className='like-button'>
@@ -86,7 +89,7 @@ const PostModel: React.FC<PostProps> = ({ postid, username, userpicUrl, content,
           </div>
           <div className='datetime-post'>{formattedDate}</div>
         </div>
-        <div className='post-content'>{content}</div>
+        <div className='post-content'>{text}</div>
         <img src={imageUrl} className='post-image' alt='Post' />
         <hr className='interaction-divisor' />
         <div className='post-actions'>

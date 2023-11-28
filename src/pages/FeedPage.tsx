@@ -18,8 +18,6 @@ import { collection, addDoc, getDocs, query, where } from 'firebase/firestore';
 import { db } from '../firebase';
 
 const examplePic = 'https://plus.college.indiana.edu/images/profiles/profiles-768x768/assistant.jpg';
-const examplePicLarge = 'https://i0.wp.com/www.eurodicas.com.br/wp-content/uploads/2018/03/tudo-sobre-a-dinamarca-2.jpg?fit=1360%2C907&ssl=1';
-
 
 interface BasePost {
   type: string;
@@ -37,51 +35,18 @@ interface BasePost {
 
 const posts = [
   {
-    id: 1,
-    type: 'text',
-    postid: 'abc123',
-    username: 'João Santos',
+    type: '',
 
-    place: 'Moscow, Russia',
-    userpicUrl: 'URL_da_imagem_de_perfil_1',
-    content: 'Primeira postagem no feed!',
-    datetime: new Date('2023-10-31T10:00:00'), // Exemplo de data e hora
-  },
-  {
-    id: 2,
-    type: 'text',
-    postid: 'abcJUAN',
-    username: 'Paulo Gomes',
-
-    place: 'Lisboa, Portugal',
-    userpicUrl: 'URL_da_imagem_de_perfil_2',
-    content: 'Outra postagem interessante. Mas dessa vez com mais linhas. Tipo, bastante linhas. Este código atualizado deve renderizar postagens de texto curto e postagens com fotos, aplicando estilos CSS apropriados. Certifique-se de fornecer as URLs reais das imagens de perfil e das imagens das postagens.',
-    datetime: new Date('2023-10-31T11:30:00'), // Exemplo de data e hora
-  },
-  {
-    id: 3,
-    type: 'photo',
-    postid: 'abc910',
-    username: 'Irmão do João',
-
-    place: 'Tokyo, Japao',
-    userpicUrl: 'URL_da_imagem_de_perfil_3',
-    content: 'Uma foto incrível!',
-    imageUrl: 'URL_da_imagem_da_postagem_1',
-    datetime: new Date('2023-10-31T12:45:00'), // Exemplo de data e hora
-  },
-  {
-    id: 4,
-    type: 'checkin',
-    postid: 'abc910',
-    username: 'Gustavo',
-    place: 'Lisboa, Portugal',
-    userpicUrl: 'URL_da_imagem_de_perfil_3',
-    content: 'Uma foto incrível!',
-    imageUrl: 'URL_da_imagem_da_postagem_1',
-    datetime: new Date('2023-10-31T12:45:00'), // Exemplo de data e hora
-  },
-  // Adicione mais postagens conforme necessário
+    postid: '',
+    username: '',
+    userpicUrl: '',
+    datetime: new Date(),
+    likes: 0,
+    
+    text: '',
+    place: '',
+    photo: '',
+  }
 ];
 
 
@@ -180,6 +145,44 @@ const FeedPage: React.FC = () => {
   };
 
 
+  // Recuperação de postagens
+  useEffect(() => {
+    const fetchPosts = async () => {
+      try {
+        const postsCollectionRef = collection(db, 'posts');
+        const querySnapshot = await getDocs(postsCollectionRef);
+        const postsData = querySnapshot.docs.map((doc) => {
+          const data = doc.data();
+          return {
+            type: data.type || '',
+            
+            postid: doc.id,
+            username: data.username || '',
+            userpicUrl: data.userpicUrl || '',
+            datetime: data.datetime.toDate() || new Date(),
+            likes: data.likes || 0,
+            
+            text: data.text || '',
+            place: data.place || '',
+            photo: data.imageUrl || '',
+          };
+        });
+        
+        
+              // Ordenar os posts por data em ordem decrescente
+      const sortedPostsData = postsData.sort((a, b) => b.datetime - a.datetime);
+
+      setFeed(sortedPostsData);
+      } catch (error) {
+        console.error('Erro ao obter posts:', error);
+      }
+    };
+
+    fetchPosts();
+  }, []);
+
+
+
   return (
     <>
       <Navbar />
@@ -217,15 +220,17 @@ const FeedPage: React.FC = () => {
               <div className='post-list' ref={feedPageRef}>
                 {feed.map((post) => (
                   <PostModel
-                    key={post.id}
+                    type={post.type}
+
                     postid={post.postid}
                     username={post.username}
-                    place={post.place}
-                    userpicUrl={examplePic} // Certifique-se de que userpicUrl seja definido corretamente
-                    content={post.content}
-                    type={post.type}
-                    imageUrl={examplePicLarge} // Certifique-se de que imageUrl seja definido corretamente
+                    userpicUrl={post.userpicUrl}
                     datetime={post.datetime}
+                    likes={post.likes}
+                    
+                    text={post.text}
+                    place={post.place}
+                    imageUrl={post.photo}
                   />
                 ))}
               </div>

@@ -14,18 +14,18 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user }) => {
     const [userData, setUserData] = useState<any>(null);
 
     useEffect(() => {
-      const fetchData = async () => {
-        const data = await fetchUserData(user);
-        if (data) {
-          setUserData(data);
-        }
-      };
-  
-      fetchData();
+        const fetchData = async () => {
+            const data = await fetchUserData(user);
+            if (data) {
+                setUserData(data);
+            }
+        };
+
+        fetchData();
     }, [user]);
 
     const currentDate = new Date();
-    const userPicURL =  userData?.profilePic || '/default-profile-pic.jpg';
+    const userPicURL = userData?.profilePic || '/default-profile-pic.jpg';
     const coverPicURL = userData?.coverPic || '/default-cover-pic.jpg';
 
     return (
@@ -57,32 +57,41 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user }) => {
             <hr />
             <div className="user-posts">
                 <PostModel
-                    postid={'123'}
-                    username={'Julia Almeida'}
-                    userpicUrl={userPicURL}
-                    place={'Algum lugar fictício'}
-                    content={'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce id hendrerit metus.'}
                     type={'text'}
-                    datetime={currentDate}
-                />
-                <PostModel
                     postid={'123'}
                     username={'Julia Almeida'}
                     userpicUrl={userPicURL}
+                    datetime={currentDate}
+                    likes={0}
+                    text={'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce id hendrerit metus.'}
                     place={'Algum lugar fictício'}
-                    content={'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce id hendrerit metus.'}
+                    imageUrl={''}  // Não há uma propriedade equivalente no exemplo fornecido
+                />
+
+                <PostModel
                     type={'checkin'}
-                    datetime={currentDate}
-                />
-                <PostModel
                     postid={'123'}
                     username={'Julia Almeida'}
                     userpicUrl={userPicURL}
-                    place={'Algum lugar fictício'}
-                    content={'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce id hendrerit metus.'}
-                    type={'text'}
                     datetime={currentDate}
+                    likes={0}
+                    text={'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce id hendrerit metus.'}
+                    place={'Algum lugar fictício'}
+                    imageUrl={''}
                 />
+
+                <PostModel
+                    type={'photo'}
+                    postid={'123'}
+                    username={'Julia Almeida'}
+                    userpicUrl={userPicURL}
+                    datetime={currentDate}
+                    likes={0}
+                    text={'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce id hendrerit metus.'}
+                    place={'Algum lugar fictício'}
+                    imageUrl={'https://classic.exame.com/wp-content/uploads/2023/07/GettyImages-1464145501.jpg?quality=70&strip=info&w=1024'}
+                />
+
             </div>
         </div>
     );
