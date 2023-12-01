@@ -5,6 +5,8 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faLocationDot } from '@fortawesome/free-solid-svg-icons';
 import PostModel from '../PostModel';
 import { fetchUserData } from '../../services/actions/userUtils';
+import { collection, getDocs, query, where } from 'firebase/firestore';
+import { db } from '../../firebase';
 
 interface ProfileHeaderProps {
     user: any; // Tipo do objeto de usuário
@@ -12,6 +14,7 @@ interface ProfileHeaderProps {
 
 const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user }) => {
     const [userData, setUserData] = useState<any>(null);
+    const [userPosts, setUserPosts] = useState<any[]>([]);
 
     useEffect(() => {
         const fetchData = async () => {
@@ -24,7 +27,38 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user }) => {
         fetchData();
     }, [user]);
 
-    const currentDate = new Date();
+
+    useEffect(() => {
+        const fetchUserPosts = async () => {
+            try {
+                const postsCollectionRef = collection(db, 'posts');
+                const querySnapshot = await getDocs(query(postsCollectionRef, where('userID', '==', user)));
+                const postsData = querySnapshot.docs.map((doc) => {
+                    const data = doc.data();
+                    return {
+                        type: data.type || '',
+                        postid: doc.id,
+                        username: data.username || '',
+                        userpicUrl: data.userpicUrl || '',
+                        datetime: data.datetime.toDate() || new Date(),
+                        likes: data.likes || 0,
+                        text: data.text || '',
+                        place: data.place || '',
+                        imageUrl: data.imageUrl || '',
+                    };
+                });
+
+                // Ordenar os posts por data em ordem decrescente
+                const sortedUserPosts = postsData.sort((a, b) => b.datetime - a.datetime);
+                setUserPosts(sortedUserPosts);
+            } catch (error) {
+                console.error('Erro ao obter posts do usuário:', error);
+            }
+        };
+
+        fetchUserPosts();
+    }, [user]);
+
     const userPicURL = userData?.profilePic || '/default-profile-pic.jpg';
     const coverPicURL = userData?.coverPic || '/default-cover-pic.jpg';
 
@@ -56,42 +90,20 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user }) => {
             </div>
             <hr />
             <div className="user-posts">
-                <PostModel
-                    type={'text'}
-                    postid={'123'}
-                    username={'Julia Almeida'}
-                    userpicUrl={userPicURL}
-                    datetime={currentDate}
-                    likes={0}
-                    text={'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce id hendrerit metus.'}
-                    place={'Algum lugar fictício'}
-                    imageUrl={''}  // Não há uma propriedade equivalente no exemplo fornecido
-                />
-
-                <PostModel
-                    type={'checkin'}
-                    postid={'123'}
-                    username={'Julia Almeida'}
-                    userpicUrl={userPicURL}
-                    datetime={currentDate}
-                    likes={0}
-                    text={'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce id hendrerit metus.'}
-                    place={'Algum lugar fictício'}
-                    imageUrl={''}
-                />
-
-                <PostModel
-                    type={'photo'}
-                    postid={'123'}
-                    username={'Julia Almeida'}
-                    userpicUrl={userPicURL}
-                    datetime={currentDate}
-                    likes={0}
-                    text={'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fusce id hendrerit metus.'}
-                    place={'Algum lugar fictício'}
-                    imageUrl={'https://classic.exame.com/wp-content/uploads/2023/07/GettyImages-1464145501.jpg?quality=70&strip=info&w=1024'}
-                />
-
+                {userPosts.map((post) => (
+                    <PostModel
+                        key={post.postid}
+                        type={post.type}
+                        postid={post.postid}
+                        username={post.username}
+                        userpicUrl={post.userpicUrl}
+                        datetime={post.datetime}
+                        likes={post.likes}
+                        text={post.text}
+                        place={post.place}
+                        imageUrl={post.imageUrl}
+                    />
+                ))}
             </div>
         </div>
     );

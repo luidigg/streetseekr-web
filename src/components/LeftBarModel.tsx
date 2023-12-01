@@ -41,10 +41,8 @@ const LeftBar = ({ scrollToTop, setContentToShow }: LeftBarProps) => {
   
   return (
     <div className='left-bar'>
-      <img src='https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?cs=srgb&dl=pexels-pixabay-220453.jpg&fm=jpg' alt='Profile' className='profile-pic' />
-      <div className='account-info'>
-        <h3>Daniel Rosário</h3>
-        <p>@jairrosario</p>
+      <div className='climate-carousel'>
+
       </div>
       <div className='buttons'>
         <button onClick={handleGoToHome}>

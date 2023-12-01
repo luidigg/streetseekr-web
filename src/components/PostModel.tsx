@@ -6,9 +6,12 @@ import ptBR from 'date-fns/locale/pt-BR';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faHeart } from '@fortawesome/free-regular-svg-icons';
 import { faPaperPlane } from '@fortawesome/free-regular-svg-icons';
+import { faHeart as faHeartSolid } from '@fortawesome/free-solid-svg-icons';
 
 import '../assets/styles/PostModel.css'; // Importe o arquivo de estilos
-import checkinArrow  from '../assets/images/checkin-arrow.png';
+import checkinArrow from '../assets/images/checkin-arrow.png';
+import { doc, updateDoc, increment } from 'firebase/firestore';
+import { db } from '../firebase';
 
 interface PostProps {
   type: string; // 'type' para indicar o tipo de post
@@ -18,7 +21,7 @@ interface PostProps {
   userpicUrl: string;
   datetime: Date;
   likes: number;
-  
+
   place?: string;
   text?: string;
   imageUrl?: string; // URL da imagem (opcional) para postagens com foto
@@ -26,6 +29,9 @@ interface PostProps {
 
 const PostModel: React.FC<PostProps> = ({ postid, username, userpicUrl, text, type, imageUrl, place, datetime, likes }) => {
   const formattedDate = format(datetime, "dd/MM/yyyy HH:mm", { locale: ptBR });
+
+  const [postLikes, setPostLikes] = React.useState(likes);
+  const [isLiked, setIsLiked] = React.useState(false);
 
   const [contextMenuVisible, setContextMenuVisible] = React.useState(false);
   const [contextMenuPosition, setContextMenuPosition] = React.useState({ top: 0, left: 0 });
@@ -35,6 +41,26 @@ const PostModel: React.FC<PostProps> = ({ postid, username, userpicUrl, text, ty
     setContextMenuVisible(true);
     setContextMenuPosition({ top: e.clientY, left: e.clientX });
   };
+
+  const handleLike = async () => {
+    try {
+      // Atualizar 'likes' no documento do post
+      const postDocRef = doc(db, 'posts', postid);
+      
+      // Alterna o estado de curtida
+      setIsLiked((prevIsLiked) => !prevIsLiked);
+      
+      // Atualiza o contador de curtidas com base no estado atual
+      setPostLikes((prevLikesCount) => (isLiked ? prevLikesCount - 1 : prevLikesCount + 1));
+  
+      // Atualiza o campo 'likes' no documento do post no Firestore
+      await updateDoc(postDocRef, {
+        likes: isLiked ? increment(-1) : increment(1),
+      });
+    } catch (error) {
+      console.error('Erro ao adicionar a curtida: ', error);
+    }
+  };  
 
   const hideContextMenu = () => {
     setContextMenuVisible(false);
@@ -63,8 +89,10 @@ const PostModel: React.FC<PostProps> = ({ postid, username, userpicUrl, text, ty
         <div className='post-content'>{text}</div>
         <hr className='interaction-divisor' />
         <div className='post-actions'>
-          <button className='like-button'>
-            <FontAwesomeIcon icon={faHeart} size='lg' style={{ color: "#ff9820" }} /> Curtir
+          <button className='like-button' onClick={handleLike}>
+            <FontAwesomeIcon icon={isLiked ? faHeartSolid : faHeart} size='lg' style={{ color: "#ff9820" }} />
+            {postLikes > 0 && <span>⠀{postLikes}</span>}
+            {!postLikes && <span> Curtir</span>}
           </button>
           <button className='message-button'>
             <FontAwesomeIcon icon={faPaperPlane} size="lg" style={{ color: "#ff9820" }} /> Enviar mensagem
@@ -93,8 +121,10 @@ const PostModel: React.FC<PostProps> = ({ postid, username, userpicUrl, text, ty
         <img src={imageUrl} className='post-image' alt='Post' />
         <hr className='interaction-divisor' />
         <div className='post-actions'>
-          <button className='like-button'>
-            <FontAwesomeIcon icon={faHeart} size='lg' style={{ color: "#ff9820" }} /> Curtir
+          <button className='like-button' onClick={handleLike}>
+            <FontAwesomeIcon icon={isLiked ? faHeartSolid : faHeart} size='lg' style={{ color: "#ff9820" }} />
+            {postLikes > 0 && <span>⠀{postLikes}</span>}
+            {!postLikes && <span> Curtir</span>}
           </button>
           <button className='message-button'>
             <FontAwesomeIcon icon={faPaperPlane} size="lg" style={{ color: "#ff9820" }} /> Enviar mensagem
@@ -131,8 +161,10 @@ const PostModel: React.FC<PostProps> = ({ postid, username, userpicUrl, text, ty
 
         <hr className='interaction-divisor' />
         <div className='post-actions'>
-          <button className='like-button'>
-            <FontAwesomeIcon icon={faHeart} size='lg' style={{ color: "#ff9820" }} /> Curtir
+          <button className='like-button' onClick={handleLike}>
+            <FontAwesomeIcon icon={isLiked ? faHeartSolid : faHeart} size='lg' style={{ color: "#ff9820" }} />
+            {postLikes > 0 && <span>⠀{postLikes}</span>}
+            {!postLikes && <span> Curtir</span>}
           </button>
           <button className='message-button'>
             <FontAwesomeIcon icon={faPaperPlane} size="lg" style={{ color: "#ff9820" }} /> Enviar mensagem

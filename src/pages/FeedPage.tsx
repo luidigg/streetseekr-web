@@ -11,10 +11,10 @@ import CheckInPopup from '../components/FeedPopups/LocationPostPopup';
 import PhotoPopup from '../components/FeedPopups/PhotoPostPopup';
 import { getAuth, onAuthStateChanged } from "firebase/auth";
 import { useNavigate } from 'react-router-dom';
-import ProfileHeader from '../components/Profile/ProfileHeader';
+import ProfileHeader from '../components/Profile/Profile';
 import useAuth from '../services/actions/useAuth';
 import { fetchUserData } from '../services/actions/userUtils';
-import { collection, addDoc, getDocs, query, where } from 'firebase/firestore';
+import { collection, addDoc, getDocs } from 'firebase/firestore';
 import { db } from '../firebase';
 
 const examplePic = 'https://plus.college.indiana.edu/images/profiles/profiles-768x768/assistant.jpg';
@@ -137,6 +137,7 @@ const FeedPage: React.FC = () => {
       const postsCollectionRef = collection(db, 'posts');
       const docRef = await addDoc(postsCollectionRef, textPostData);
       console.log('Post adicionado com sucesso. ID do documento:', docRef.id);
+
     } catch (error) {
       console.error('Erro ao adicionar post:', error);
     }

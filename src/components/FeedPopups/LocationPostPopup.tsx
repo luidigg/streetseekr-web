@@ -7,7 +7,7 @@ import { Input, Button } from '@mui/material';
 import '../../assets/styles/PopupStyles.css';
 import useAuth from '../../services/actions/useAuth';
 import { fetchUserData } from '../../services/actions/userUtils';
-import { collection, addDoc } from 'firebase/firestore';
+import { collection, addDoc, doc, increment, updateDoc } from 'firebase/firestore';
 import { db } from '../../firebase';
 
 const overlayStyle = {
@@ -123,6 +123,16 @@ const CheckInPopup: React.FC<CheckInPopupProps> = ({ togglePopup }) => {
       console.log('Post adicionado com sucesso. ID do documento:', docRef.id);
     } catch (error) {
       console.error('Erro ao adicionar post:', error);
+    }
+
+    try {
+      // Atualizar 'checkinNumber' no documento do usuário
+      const userDocRef = doc(db, 'users', userUID);
+      await updateDoc(userDocRef, {
+        checkinNumber: increment(1), // Incrementar o valor atual por 1
+      });
+    } catch (error) {
+      console.error('Erro ao adicionar post de check-in:', error);
     }
 
     // Feche o popup
