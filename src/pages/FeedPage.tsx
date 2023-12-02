@@ -42,7 +42,7 @@ const posts = [
     userpicUrl: '',
     datetime: new Date(),
     likes: 0,
-    
+
     text: '',
     place: '',
     photo: '',
@@ -156,24 +156,24 @@ const FeedPage: React.FC = () => {
           const data = doc.data();
           return {
             type: data.type || '',
-            
+
             postid: doc.id,
             username: data.username || '',
             userpicUrl: data.userpicUrl || '',
             datetime: data.datetime.toDate() || new Date(),
             likes: data.likes || 0,
-            
+
             text: data.text || '',
             place: data.place || '',
             photo: data.imageUrl || '',
           };
         });
-        
-        
-              // Ordenar os posts por data em ordem decrescente
-      const sortedPostsData = postsData.sort((a, b) => b.datetime - a.datetime);
 
-      setFeed(sortedPostsData);
+
+        // Ordenar os posts por data em ordem decrescente
+        const sortedPostsData = postsData.sort((a, b) => b.datetime - a.datetime);
+
+        setFeed(sortedPostsData);
       } catch (error) {
         console.error('Erro ao obter posts:', error);
       }
@@ -224,11 +224,12 @@ const FeedPage: React.FC = () => {
                     type={post.type}
 
                     postid={post.postid}
+                    key={post.postid}
                     username={post.username}
                     userpicUrl={post.userpicUrl}
                     datetime={post.datetime}
                     likes={post.likes}
-                    
+
                     text={post.text}
                     place={post.place}
                     imageUrl={post.photo}

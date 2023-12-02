@@ -1,15 +1,49 @@
 // RightBar.js
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import '../assets/styles/RightBar.css';
 import FollowerBoxModel from './FollowerBox';
+import { collection, getDocs } from 'firebase/firestore';
+import { db } from '../firebase';
 
-const RightBar = () => {
+interface UserData {
+  id: string;
+  name: string;
+  email: string;
+  profilePic: string;
+}
+
+const fetchUsersData = async () => {
+  const usersCollection = collection(db, 'users');
+  const usersSnapshot = await getDocs(usersCollection);
+
+  const usersData = usersSnapshot.docs.map((doc) => {
+    const userData = doc.data() as UserData; // Certifique-se de fazer a conversão de tipo aqui
+    return {
+      ...userData,
+    };
+  });
+
+  return usersData;
+};
+
+const RightBar: React.FC = () => {
+  const [usersData, setUsersData] = useState<UserData[]>([]);
 
   const followRequests = [
-    'Usuário 1 solicitou seguir você',
-    'Usuário 2 solicitou seguir você',
+    'Daniel Santos quer seguir você',
+    'maCHIne_875 quer seguir você',
     // Adicione mais solicitações conforme necessário
   ];
+
+  useEffect(() => {
+    // Obtenha os dados dos usuários
+    const fetchUsers = async () => {
+      const users = await fetchUsersData();
+      setUsersData(users);
+    };
+
+    fetchUsers();
+  }, []);
 
   return (
     <div className='right-bar'>
@@ -29,16 +63,13 @@ const RightBar = () => {
       <h3 className='box-title'>Chat</h3>
       <div className='chat'>
         <ul className='chat-people'>
-            <FollowerBoxModel name={'Maria Joaquina'} username={'joaquinas19'} userpicUrl={'https://i.pinimg.com/474x/71/8a/af/718aafc373ec9e39756612d489b3e4f2.jpg'} />
-            <FollowerBoxModel name={'Maria Joaquina'} username={'joaquinas19'} userpicUrl={'https://i.pinimg.com/474x/71/8a/af/718aafc373ec9e39756612d489b3e4f2.jpg'} />
-            <FollowerBoxModel name={'Maria Joaquina'} username={'joaquinas19'} userpicUrl={'https://i.pinimg.com/474x/71/8a/af/718aafc373ec9e39756612d489b3e4f2.jpg'} />
-            <FollowerBoxModel name={'Maria Joaquina'} username={'joaquinas19'} userpicUrl={'https://i.pinimg.com/474x/71/8a/af/718aafc373ec9e39756612d489b3e4f2.jpg'} />
-            <FollowerBoxModel name={'Maria Joaquina'} username={'joaquinas19'} userpicUrl={'https://i.pinimg.com/474x/71/8a/af/718aafc373ec9e39756612d489b3e4f2.jpg'} />
-            <FollowerBoxModel name={'Maria Joaquina'} username={'joaquinas19'} userpicUrl={'https://i.pinimg.com/474x/71/8a/af/718aafc373ec9e39756612d489b3e4f2.jpg'} />
-            <FollowerBoxModel name={'Maria Joaquina'} username={'joaquinas19'} userpicUrl={'https://i.pinimg.com/474x/71/8a/af/718aafc373ec9e39756612d489b3e4f2.jpg'} />
-            <FollowerBoxModel name={'Maria Joaquina'} username={'joaquinas19'} userpicUrl={'https://i.pinimg.com/474x/71/8a/af/718aafc373ec9e39756612d489b3e4f2.jpg'} />
-            <FollowerBoxModel name={'Maria Joaquina'} username={'joaquinas19'} userpicUrl={'https://i.pinimg.com/474x/71/8a/af/718aafc373ec9e39756612d489b3e4f2.jpg'} />
-            <FollowerBoxModel name={'Maria Joaquina'} username={'joaquinas19'} userpicUrl={'https://i.pinimg.com/474x/71/8a/af/718aafc373ec9e39756612d489b3e4f2.jpg'} />
+          {usersData.map((user) => (
+            <FollowerBoxModel
+              key={user.email}
+              name={user.name}
+              userpicUrl={user.profilePic}
+            />
+          ))}
         </ul>
       </div>
     </div>
