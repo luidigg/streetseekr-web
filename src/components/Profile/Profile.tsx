@@ -7,6 +7,7 @@ import PostModel from '../PostModel';
 import { fetchUserData } from '../../services/actions/userUtils';
 import { collection, getDocs, query, where } from 'firebase/firestore';
 import { db } from '../../firebase';
+import EditProfilePopup from './EditPopup';
 
 interface ProfileHeaderProps {
     user: any; // Tipo do objeto de usuário
@@ -15,6 +16,16 @@ interface ProfileHeaderProps {
 const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user }) => {
     const [userData, setUserData] = useState<any>(null);
     const [userPosts, setUserPosts] = useState<any[]>([]);
+    const [isEditProfilePopupVisible, setEditProfilePopupVisible] = useState(false);
+
+    const handleOpenEditProfilePopup = () => {
+      setEditProfilePopupVisible(true);
+    };
+  
+    const handleCloseEditProfilePopup = () => {
+      setEditProfilePopupVisible(false);
+    };
+
 
     useEffect(() => {
         const fetchData = async () => {
@@ -61,9 +72,13 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user }) => {
 
     const userPicURL = userData?.profilePic || '/default-profile-pic.jpg';
     const coverPicURL = userData?.coverPic || '/default-cover-pic.jpg';
+    
 
     return (
         <div className='square'>
+            {isEditProfilePopupVisible && (
+                <EditProfilePopup userUID={user} togglePopup={handleCloseEditProfilePopup} />
+            )}
             <div className="profile-header">
                 <div className="cover-photo" style={{ backgroundImage: `url(${coverPicURL})` }}>
                     {/* Cover Photo */}
@@ -71,7 +86,9 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user }) => {
                 <div className="profile-details">
                     <div className="social">
                         <img className="profile-pic0" src={userPicURL} alt="profile" />
-                        <button className="edit-profile-btn" onClick={undefined}>Editar Perfil</button>
+                        <button className="edit-profile-btn" onClick={handleOpenEditProfilePopup}>
+                            Editar perfil
+                        </button>
                     </div>
                     <div className='info-box'>
                         <p><FontAwesomeIcon icon={faLocationDot} style={{ color: "#cccccc", marginRight: "3px" }} /> {userData?.location || 'Localização não identificada'}</p>
