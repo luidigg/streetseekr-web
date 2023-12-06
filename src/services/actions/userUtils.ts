@@ -1,5 +1,6 @@
 import { doc, getDoc } from 'firebase/firestore';
 import { db, storage } from '../../firebase';
+import axios from 'axios';
 
 export const fetchUserData = async (user: string) => {
   if (!user) {
@@ -23,3 +24,37 @@ export const fetchUserData = async (user: string) => {
     return null;
   }
 };
+
+/////////////
+
+const GEONAMES_USERNAME = 'geo_seekr';
+const GEONAMES_API_URL = 'http://api.geonames.org/searchJSON';
+const fetchLocationSuggestions = async (input: string) => {
+  try {
+    const randomParam = new Date().getTime();
+    const response = await axios.get(GEONAMES_API_URL, {
+      params: {
+        q: input,
+        username: GEONAMES_USERNAME,
+        random: randomParam,
+      },
+    });
+
+    const suggestions = response.data.geonames.map((place: any) => {
+      const city = place.name || '';
+      const state = place.adminName1 || '';
+      const country = place.countryName || '';
+
+      return `${city} - ${state} - ${country}`;
+    });
+
+    return suggestions;
+  } catch (error) {
+    console.error('Erro ao buscar sugestões de localização:', error);
+    return [];
+  }
+};
+
+
+
+export default fetchLocationSuggestions;

@@ -9,6 +9,9 @@ const App: FC = () => {
       <Routes>
         <Route path="/" element={<FeedPage />} />
         <Route path="/login" element={<LoginPage />} />
+
+        {/* Rota de fallback */}
+        <Route path="*" element={<FeedPage />} />
       </Routes>
     </Router>
   );

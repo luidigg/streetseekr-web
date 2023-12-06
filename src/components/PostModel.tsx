@@ -25,9 +25,11 @@ interface PostProps {
   place?: string;
   text?: string;
   imageUrl?: string; // URL da imagem (opcional) para postagens com foto
+
+  onProfileClick?: () => void;
 }
 
-const PostModel: React.FC<PostProps> = ({ postid, username, userpicUrl, text, type, imageUrl, place, datetime, likes }) => {
+const PostModel: React.FC<PostProps> = ({ postid, username, userpicUrl, text, type, imageUrl, place, datetime, likes, onProfileClick, }) => {
   const formattedDate = format(datetime, "dd/MM/yyyy HH:mm", { locale: ptBR });
 
   const [postLikes, setPostLikes] = React.useState(likes);
@@ -46,13 +48,13 @@ const PostModel: React.FC<PostProps> = ({ postid, username, userpicUrl, text, ty
     try {
       // Atualizar 'likes' no documento do post
       const postDocRef = doc(db, 'posts', postid);
-      
+
       // Alterna o estado de curtida
       setIsLiked((prevIsLiked) => !prevIsLiked);
-      
+
       // Atualiza o contador de curtidas com base no estado atual
       setPostLikes((prevLikesCount) => (isLiked ? prevLikesCount - 1 : prevLikesCount + 1));
-  
+
       // Atualiza o campo 'likes' no documento do post no Firestore
       await updateDoc(postDocRef, {
         likes: isLiked ? increment(-1) : increment(1),
@@ -60,7 +62,7 @@ const PostModel: React.FC<PostProps> = ({ postid, username, userpicUrl, text, ty
     } catch (error) {
       console.error('Erro ao adicionar a curtida: ', error);
     }
-  };  
+  };
 
   const hideContextMenu = () => {
     setContextMenuVisible(false);
@@ -79,7 +81,8 @@ const PostModel: React.FC<PostProps> = ({ postid, username, userpicUrl, text, ty
     return (
       <div className='post' onContextMenu={showContextMenu} onMouseLeave={hideContextMenu}>
         <div className='post-header'>
-          <img src={userpicUrl} className='profile-pic-post' alt='Profile Pic' />
+          <div className='profile-pic-post-object'>
+            <img src={userpicUrl} onClick={onProfileClick} className='profile-pic-post' alt='Profile Pic' /></div>
           <div className='post-username'>
             {username}
             <span className='user-id'>{place}</span>
@@ -110,7 +113,8 @@ const PostModel: React.FC<PostProps> = ({ postid, username, userpicUrl, text, ty
     return (
       <div className='post' onContextMenu={showContextMenu} onMouseLeave={hideContextMenu}>
         <div className='post-header'>
-          <img src={userpicUrl} className='profile-pic-post' alt='Profile Pic' />
+          <div className='profile-pic-post-object'>
+            <img src={userpicUrl} onClick={onProfileClick} className='profile-pic-post' alt='Profile Pic' /></div>
           <div className='post-username'>
             {username}
             <span className='user-id'>{place}</span>
@@ -143,7 +147,8 @@ const PostModel: React.FC<PostProps> = ({ postid, username, userpicUrl, text, ty
     return (
       <div className='post' onContextMenu={showContextMenu} onMouseLeave={hideContextMenu}>
         <div className='post-header'>
-          <img src={userpicUrl} className='profile-pic-post' alt='Profile Pic' />
+          <div className='profile-pic-post-object'>
+            <img src={userpicUrl} onClick={onProfileClick} className='profile-pic-post' alt='Profile Pic' /></div>
           <div className='post-username'>
             {username}
             <span className='user-id'>{place}</span>

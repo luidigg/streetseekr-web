@@ -312,6 +312,7 @@ const EditProfilePopup: React.FC<EditProfilePopupProps> = ({ userUID, togglePopu
                             sx={inputStyle}
                             value={formData.location}
                             InputProps={{ disableUnderline: true }}
+                            inputProps={{ maxLength: 100 }}
                             InputLabelProps={{ style: labelStyle }}
                             onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                         />
@@ -322,10 +323,11 @@ const EditProfilePopup: React.FC<EditProfilePopupProps> = ({ userUID, togglePopu
                         margin="normal"
                         fullWidth
                         multiline
-                        rows={4}
+                        rows={2}
                         sx={inputStyle}
                         value={formData.bio}
                         InputProps={{ disableUnderline: true }}
+                        inputProps={{ maxLength: 220 }}
                         InputLabelProps={{ style: labelStyle }}
                         onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
                     />

@@ -59,9 +59,10 @@
 
 .publish-profile-pic {
     width: 55px;
-    height: auto;
+    height: 55px;
     border-radius: 10px;
     margin: 10px 10px 10px 0;
+    object-fit: cover;
 }
 
 .post-options div {
@@ -70,6 +71,7 @@
     justify-content: center;
     align-items: center;
     margin-left: 11%;
+    overflow: contain;
 }
 
 .post-options button {

@@ -16,8 +16,8 @@ import useAuth from '../services/actions/useAuth';
 import { fetchUserData } from '../services/actions/userUtils';
 import { collection, addDoc, getDocs } from 'firebase/firestore';
 import { db } from '../firebase';
+import StrangeProfileHeader from '../components/Profile/StrangerProfile';
 
-const examplePic = 'https://plus.college.indiana.edu/images/profiles/profiles-768x768/assistant.jpg';
 
 interface BasePost {
   type: string;
@@ -46,6 +46,8 @@ const posts = [
     text: '',
     place: '',
     photo: '',
+
+    userID: '',
   }
 ];
 
@@ -82,6 +84,11 @@ const FeedPage: React.FC = () => {
       feedPageRef.current.scrollTop = 0;
     }
   }
+
+  const handleProfileClick = (uid: string) => {
+    window.history.pushState(null, '', `/user/${uid}`);
+    setContentToShow('strangeProfile');
+  };
   ///////////////////////
 
 
@@ -137,7 +144,6 @@ const FeedPage: React.FC = () => {
       const postsCollectionRef = collection(db, 'posts');
       const docRef = await addDoc(postsCollectionRef, textPostData);
       console.log('Post adicionado com sucesso. ID do documento:', docRef.id);
-
     } catch (error) {
       console.error('Erro ao adicionar post:', error);
     }
@@ -166,13 +172,13 @@ const FeedPage: React.FC = () => {
             text: data.text || '',
             place: data.place || '',
             photo: data.imageUrl || '',
+
+            userID: data.userID || '',
           };
         });
 
-
         // Ordenar os posts por data em ordem decrescente
         const sortedPostsData = postsData.sort((a, b) => b.datetime - a.datetime);
-
         setFeed(sortedPostsData);
       } catch (error) {
         console.error('Erro ao obter posts:', error);
@@ -198,10 +204,16 @@ const FeedPage: React.FC = () => {
             </div>
           )}
 
+          {contentToShow === 'strangeProfile' && currentUser && (
+            <div className='profile-container'>
+              <StrangeProfileHeader />
+            </div>
+          )}
+
           {contentToShow === 'feed' && (
             <>
               <div className='post-input'>
-                <img src={userData?.profilePic || examplePic} className='publish-profile-pic' alt='profile' />
+                <img src={userData?.profilePic || '/default-profile-pic.jpg'} className='publish-profile-pic' alt='profile' />
                 <input
                   type='text'
                   maxLength={300}
@@ -233,6 +245,7 @@ const FeedPage: React.FC = () => {
                     text={post.text}
                     place={post.place}
                     imageUrl={post.photo}
+                    onProfileClick={() => handleProfileClick(post.userID)}
                   />
                 ))}
               </div>

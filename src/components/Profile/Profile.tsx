@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import '../../assets/styles/ProfileHeader.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faLocationDot } from '@fortawesome/free-solid-svg-icons';
+import { faCakeCandles, faLocationDot } from '@fortawesome/free-solid-svg-icons';
 import PostModel from '../PostModel';
 import { fetchUserData } from '../../services/actions/userUtils';
 import { collection, getDocs, query, where } from 'firebase/firestore';
@@ -19,11 +19,11 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user }) => {
     const [isEditProfilePopupVisible, setEditProfilePopupVisible] = useState(false);
 
     const handleOpenEditProfilePopup = () => {
-      setEditProfilePopupVisible(true);
+        setEditProfilePopupVisible(true);
     };
-  
+
     const handleCloseEditProfilePopup = () => {
-      setEditProfilePopupVisible(false);
+        setEditProfilePopupVisible(false);
     };
 
 
@@ -72,7 +72,7 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user }) => {
 
     const userPicURL = userData?.profilePic || '/default-profile-pic.jpg';
     const coverPicURL = userData?.coverPic || '/default-cover-pic.jpg';
-    
+
 
     return (
         <div className='square'>
@@ -91,7 +91,7 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user }) => {
                         </button>
                     </div>
                     <div className='info-box'>
-                        <p><FontAwesomeIcon icon={faLocationDot} style={{ color: "#cccccc", marginRight: "3px" }} /> {userData?.location || 'Localização não identificada'}</p>
+                    <h1>{userData?.name || 'Anônimo (?)'}</h1>
                         <div className='checkin-container'>
                             <p>Checkin's</p>
                             <span className='checkin-num'>{userData?.checkinNumber || 0}</span>
@@ -99,7 +99,17 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user }) => {
                     </div>
                     <div className="user-details">
                         <div className="left-section">
-                            <h1>{userData?.name || 'Anônimo (?)'}</h1>
+                            <p>
+                                <FontAwesomeIcon className='icon' icon={faCakeCandles} style={{ color: "#cccccc", marginRight: "3px" }} />
+                                {userData?.birthDate ? userData.birthDate.toDate().
+                                toLocaleDateString('pt-BR', { day: 'numeric', month: 'long' })
+                                : ''}
+                            </p>
+                            
+                            <p><FontAwesomeIcon className='icon2' icon={faLocationDot} style={{ color: "#cccccc", marginRight: "3px" }} />
+                            {userData?.location || 'Localização não identificada'}
+                            </p>
+                            
                             <p>{userData?.bio || 'Sem biografia.'}</p>
                         </div>
                     </div>

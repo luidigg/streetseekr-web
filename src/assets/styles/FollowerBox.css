@@ -15,7 +15,12 @@
     height: 50px;
     border-radius: 50%;
     border: 2px solid #fff;
+    object-fit: cover;
 }
+
+.profile-pic-div {
+    overflow: contain;
+  }
 
 .user-info {
     margin-top: 10px;

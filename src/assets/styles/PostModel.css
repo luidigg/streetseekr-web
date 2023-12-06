@@ -31,10 +31,15 @@
 }
 
 .profile-pic-post {
-  height: auto;
+  height: 55px;
   width: 55px;
   border-radius: 10px;
   margin: 5px;
+  object-fit: cover;
+}
+
+.profile-pic-post-object {
+  overflow: contain;
 }
 
 .post-username {
@@ -81,11 +86,11 @@
 }
 
 .checkin-div p {
-  font-size: 12px;
+  font-size: 10px;
 }
 
 .checkin-div h3 {
-  font-size: 20px;
+  font-size: 16px;
 }
 
 .checkin-content {

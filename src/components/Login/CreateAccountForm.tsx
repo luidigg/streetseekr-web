@@ -306,7 +306,7 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
                     />
                     {errors.birthDate && <Typography color="error" fontSize={12}>{errors.birthDate}</Typography>}
                     <TextField
-                        label="Bio (máximo 150 caracteres)"
+                        label="Bio (máximo 220 caracteres)"
                         variant="filled"
                         margin="normal"
                         fullWidth
@@ -315,7 +315,7 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
                         sx={inputStyle}
                         value={formData.bio}
                         InputProps={{ disableUnderline: true }}
-                        inputProps={{ maxLength: 150 }}
+                        inputProps={{ maxLength: 220 }}
                         InputLabelProps={{ style: labelStyle }}
                         onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
                     />

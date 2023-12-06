@@ -6,7 +6,7 @@ import { Input, Button } from '@mui/material';
 
 import '../../assets/styles/PopupStyles.css';
 import useAuth from '../../services/actions/useAuth';
-import { fetchUserData } from '../../services/actions/userUtils';
+import fetchLocationSuggestions, { fetchUserData } from '../../services/actions/userUtils';
 import { collection, addDoc, doc, increment, updateDoc } from 'firebase/firestore';
 import { db } from '../../firebase';
 
@@ -99,11 +99,43 @@ const CheckInPopup: React.FC<CheckInPopupProps> = ({ togglePopup }) => {
 
 
 
-  const handleCheckInTextChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const [suggestions, setSuggestions] = useState<string[]>([]);
+
+  let debounceTimer: NodeJS.Timeout | null = null;
+  
+  const handleCheckInTextChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const text = e.target.value;
     setCheckInText(text);
+  
+    // Limpar sugestões se o texto estiver vazio
+    if (text.trim() === '') {
+      setSuggestions([]);
+      return; // Não precisa continuar se o texto estiver vazio
+    }
+  
+    // Use debounce para aguardar 0.75 segundos antes de buscar sugestões
+    if (debounceTimer) {
+      clearTimeout(debounceTimer);
+    }
+
+    debounceTimer = setTimeout(async () => {
+      const locationSuggestions = await fetchLocationSuggestions(text);
+      setSuggestions(locationSuggestions);
+    }, 250);
+  };
+  
+
+  const handleSuggestionClick = (suggestion: string) => {
+    // Atualize o texto do checkInText com a sugestão clicada
+    setCheckInText(suggestion);
+
+    // Limpe a lista de sugestões
+    setSuggestions([]);
   };
 
+
+
+  ////////////////////////////
   const handlePostSubmit = async () => {
 
     const checkinPostData = {
@@ -160,6 +192,35 @@ const CheckInPopup: React.FC<CheckInPopupProps> = ({ togglePopup }) => {
             Publicar
           </Button>
         </div>
+
+        <ul
+          style={{
+            listStyle: 'none',
+            padding: 0,
+            margin: 0,
+            maxHeight: '350px',
+            overflowY: 'auto',
+            backgroundColor: 'transparent',
+            position: 'relative',
+            width: 'calc(100% - 5px)', // Ajuste conforme necessário
+            display: suggestions.length > 0 && checkInText.trim() !== '' ? 'block' : 'none',
+          }}
+        >
+          {suggestions.slice(0, 10).map((suggestion) => (
+            <li
+              key={suggestion}
+              onClick={() => handleSuggestionClick(suggestion)}
+              style={{
+                cursor: 'pointer',
+                padding: '8px',
+                borderBottom: '1px solid #ddd',
+              }}
+            >
+              {suggestion}
+            </li>
+          ))}
+        </ul>
+
       </Paper>
     </div>
   );

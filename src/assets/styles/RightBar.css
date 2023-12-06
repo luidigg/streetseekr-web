@@ -2,7 +2,7 @@
 .right-bar {
   background-color: #121212;
   padding: 20px 20px 0 20px;
-  width: 450px;
+  width: 400px;
   height: calc(100vh - 74px);
   display: flex;
   flex-direction: column;
@@ -13,7 +13,7 @@
 }
 
 .right-bar hr {
-  width: 450px;
+  width: 400px;
   border-color: #ff9800;
 }
 

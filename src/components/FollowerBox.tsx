@@ -9,7 +9,7 @@ interface FollowerBoxProps {
 const FollowerBoxModel: React.FC<FollowerBoxProps> = ({ name, userpicUrl }) => {
     return (
         <div className="follower-box">
-            <img src={userpicUrl} alt={`${name}'s Profile Pic`} className="profile-picture" />
+            <div className='profile-pic-div'><img src={userpicUrl} alt={`${name}'s Profile Pic`} className="profile-picture" /></div>
             <div className="user-info">
                 <h3>{name}</h3>
             </div>
