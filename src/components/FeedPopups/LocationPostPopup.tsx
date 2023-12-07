@@ -80,7 +80,7 @@ const CheckInPopup: React.FC<CheckInPopupProps> = ({ togglePopup }) => {
 
   ////////////////////////////////////////////////
   // UID para acessar o perfil próprio do usuário
-  const { currentUser, signout } = useAuth();
+  const { currentUser } = useAuth();
   const userUID = currentUser?.uid as string;
 
   // Função para obtenção dos dados do usuário em objeto 'userData'

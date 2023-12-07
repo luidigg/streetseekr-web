@@ -98,7 +98,7 @@ const FeedPage: React.FC = () => {
   //////////////
 
   // UID para acessar o perfil próprio do usuário
-  const { currentUser, signout } = useAuth();
+  const { currentUser } = useAuth();
   const userUID = currentUser?.uid as string;
 
   // Função para obtenção dos dados do usuário em objeto 'userData'
@@ -122,7 +122,7 @@ const FeedPage: React.FC = () => {
       }
     });
     return () => unsubscribe();
-  }, [navigate]);
+  }, [auth, navigate]);
 
 
   // Função de postagem
@@ -144,6 +144,7 @@ const FeedPage: React.FC = () => {
       const postsCollectionRef = collection(db, 'posts');
       const docRef = await addDoc(postsCollectionRef, textPostData);
       console.log('Post adicionado com sucesso. ID do documento:', docRef.id);
+      fetchPosts();
     } catch (error) {
       console.error('Erro ao adicionar post:', error);
     }
@@ -152,43 +153,43 @@ const FeedPage: React.FC = () => {
   };
 
 
+  const fetchPosts = async () => {
+    try {
+      const postsCollectionRef = collection(db, 'posts');
+      const querySnapshot = await getDocs(postsCollectionRef);
+      const postsData = querySnapshot.docs.map((doc) => {
+        const data = doc.data();
+        return {
+          type: data.type || '',
+
+          postid: doc.id,
+          username: data.username || '',
+          userpicUrl: data.userpicUrl || '',
+          datetime: data.datetime.toDate() || new Date(),
+          likes: data.likes || 0,
+
+          text: data.text || '',
+          place: data.place || '',
+          photo: data.imageUrl || '',
+
+          userID: data.userID || '',
+        };
+      });
+
+      // Ordenar os posts por data em ordem decrescente
+      const sortedPostsData = postsData.sort((a, b) => b.datetime - a.datetime);
+      setFeed(sortedPostsData);
+    } catch (error) {
+      console.error('Erro ao obter posts:', error);
+    }
+  };
+
   // Recuperação de postagens
   useEffect(() => {
-    const fetchPosts = async () => {
-      try {
-        const postsCollectionRef = collection(db, 'posts');
-        const querySnapshot = await getDocs(postsCollectionRef);
-        const postsData = querySnapshot.docs.map((doc) => {
-          const data = doc.data();
-          return {
-            type: data.type || '',
-
-            postid: doc.id,
-            username: data.username || '',
-            userpicUrl: data.userpicUrl || '',
-            datetime: data.datetime.toDate() || new Date(),
-            likes: data.likes || 0,
-
-            text: data.text || '',
-            place: data.place || '',
-            photo: data.imageUrl || '',
-
-            userID: data.userID || '',
-          };
-        });
-
-        // Ordenar os posts por data em ordem decrescente
-        const sortedPostsData = postsData.sort((a, b) => b.datetime - a.datetime);
-        setFeed(sortedPostsData);
-      } catch (error) {
-        console.error('Erro ao obter posts:', error);
-      }
-    };
-
     fetchPosts();
+    const intervalId = setInterval(fetchPosts, 10000);
+    return () => clearInterval(intervalId);
   }, []);
-
-
 
   return (
     <>

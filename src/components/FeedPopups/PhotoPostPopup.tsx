@@ -116,7 +116,7 @@ const PhotoPopup: React.FC<PhotoPopupProps> = ({ togglePopup }) => {
     const [imagePreview, setImagePreview] = useState<string | null>(null);
     const [newPost, setNewPost] = useState('');
 
-    
+
     ////////////////////////////////////////////////////
     // UID para acessar o perfil próprio do usuário
     const { currentUser, signout } = useAuth();
@@ -193,11 +193,11 @@ const PhotoPopup: React.FC<PhotoPopupProps> = ({ togglePopup }) => {
                 const postsCollectionRef = collection(db, 'posts');
                 const docRef = await addDoc(postsCollectionRef, photoPostData);
                 console.log('Post adicionado com sucesso. ID do documento:', docRef.id);
-              } catch (error) {
+            } catch (error) {
                 console.error('Erro ao adicionar post:', error);
-              }
-          
-              setNewPost('');
+            }
+
+            setNewPost('');
 
         } catch (error) {
             console.error('Erro ao fazer upload da imagem:', error);
