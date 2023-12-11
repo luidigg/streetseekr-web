@@ -9,6 +9,9 @@ import CheckIcon from '@mui/icons-material/Check';
 import { IconButton } from '@mui/material';
 import { createUser, isValidEmail } from '../../services/dataAcess/createA';
 import { useNavigate } from 'react-router-dom';
+import { PrivacyPoliticsLink, UseTermsLink } from './importantLinks';
+import { faRotate } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 const overlayStyle: React.CSSProperties = {
     position: 'fixed',
@@ -123,15 +126,15 @@ function formatNumericDate(input: string): string {
 
 function isValidDate(date: Date): boolean {
     if (!(date instanceof Date) || isNaN(date.getDate())) {
-      return false;
+        return false;
     }
-  
+
     // Verifica se o ano, mês e dia são diferentes de zero
     const year = date.getFullYear();
     const month = date.getMonth();
     const day = date.getDate();
     return year > 1900 && month >= 0 && month <= 11 && day !== 0;
-  }
+}
 
 
 
@@ -166,7 +169,10 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
         setFormData((prevFormData) => ({ ...prevFormData, birthDate: formattedDate }));
     };
 
+    const [loading, setLoading] = useState(false);
+
     const handleFormSubmit = async (e: React.FormEvent) => {
+        setLoading(true);
         e.preventDefault();
 
         try {
@@ -196,7 +202,7 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
 
 
             // NASCIMENTO
-            
+
             // idade mínima de 14 anos
             const maxAgeDate = new Date();
             maxAgeDate.setFullYear(maxAgeDate.getFullYear() - 13);
@@ -251,6 +257,9 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
             setErrors((prevErrors) => ({ ...prevErrors, password: 'Ocorreu um erro desconhecido: ' + error.message }));
             return;
             // Adicione lógica para lidar com o erro, se necessário
+        }
+        finally {
+            setLoading(false);
         }
     };
 
@@ -356,10 +365,15 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
                         color="primary"
                         fullWidth
                         sx={buttonStyle}
-                        startIcon={<CheckIcon sx={{ '&:hover': { color: '#000' } }} />}
+                        startIcon={loading ? <FontAwesomeIcon icon={faRotate} spin /> : <CheckIcon sx={{ '&:hover': { color: '#000' } }} />}
                         onClick={handleFormSubmit}
                     >
                     </Button>
+                    <p style={{ fontSize: '10px', color: 'orange', marginTop: '5px' }} className='terms'>
+                        Ao criar uma conta, você concorda com nossos
+                        <a href={UseTermsLink} style={{ color: 'orange', textDecoration: 'underline', marginLeft: '4px' }}>Termos de uso</a> e
+                        <a href={PrivacyPoliticsLink} style={{ color: 'orange', textDecoration: 'underline', marginLeft: '4px' }}>Política de privacidade</a>
+                    </p>
                 </form>
             </Paper>
         </div>

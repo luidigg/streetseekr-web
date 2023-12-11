@@ -8,6 +8,8 @@ import Typography from '@mui/material/Typography';
 import { loginUser } from '../../services/dataAcess/loginA';
 import { useNavigate } from 'react-router-dom';
 import { isValidEmail } from '../../services/dataAcess/createA';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faRotate } from '@fortawesome/free-solid-svg-icons';
 
 // Defina o tipo LoginPanelProps antes de usá-lo
 interface LoginPanelProps {
@@ -58,6 +60,7 @@ const linkCreateAccount = {
 };
 
 const buttonStyle = {
+  height: '40px',
   background: '#000',
   border: '1px solid #FF9820',
   marginTop: '15px',
@@ -82,7 +85,10 @@ const LoginPanel: React.FC<LoginPanelProps> = ({ alternarComponente }) => {
 
   const navigate = useNavigate();
 
+  const [loading, setLoading] = useState(false);
+
   const handleFormSubmit = async (e: React.FormEvent) => {
+    setLoading(true);
     e.preventDefault();
 
     try {
@@ -93,13 +99,13 @@ const LoginPanel: React.FC<LoginPanelProps> = ({ alternarComponente }) => {
 
       // Verifica se o campo email está vazio
       if (formData.email.trim() === '' || !isValidEmail(formData.email.trim())) {
-        setErrors((prevErrors) => ({ ...prevErrors, email: 'Insira um email válido' }));
+        setErrors((prevErrors) => ({ ...prevErrors, errbox: 'Insira um email válido' }));
         return;
       }
 
       // Verifica se o campo password está vazio
       if (formData.password.trim() === '') {
-        setErrors((prevErrors) => ({ ...prevErrors, password: 'Insira a senha' }));
+        setErrors((prevErrors) => ({ ...prevErrors, errbox: 'Insira a senha' }));
         return;
       }
 
@@ -109,13 +115,16 @@ const LoginPanel: React.FC<LoginPanelProps> = ({ alternarComponente }) => {
       if (user) {
         console.log('Login bem-sucedido! ID:', user.uid);
         navigate('/');
-      } 
+      }
       else {
-        setErrors((prevErrors) => ({ ...prevErrors, email: 'Credenciais inválidas (?)' }));
+        setErrors((prevErrors) => ({ ...prevErrors, errbox: 'Credenciais inválidas (?)' }));
       }
     } catch (error: any) {
       console.error('Erro ao fazer login:', error.message);
-      setErrors((prevErrors) => ({ ...prevErrors, email: 'Credenciais inválidas' }));
+      setErrors((prevErrors) => ({ ...prevErrors, errbox: 'Credenciais inválidas' }));
+    }
+    finally {
+      setLoading(false);
     }
   };
 
@@ -163,9 +172,13 @@ const LoginPanel: React.FC<LoginPanelProps> = ({ alternarComponente }) => {
             fullWidth
             sx={buttonStyle}
           >
-            Login
+            {loading ? (
+              <FontAwesomeIcon icon={faRotate} size='xl' spin />
+            ) : (
+              'Login'
+            )}
           </Button>
-          {errors.errbox && <Typography color="error" fontSize={14} marginTop={'5px'}>{errors.errbox}</Typography>}
+          {errors.errbox && <Typography color="error" fontSize={12} marginTop={'5px'}>{errors.errbox}</Typography>}
         </form>
         <p>
           Ainda não tem uma conta?{' '}

@@ -36,7 +36,7 @@
 
 .cover-photo {
     height: 170px;
-    width: 600px; /* Ajustado para ocupar toda a largura do container pai */
+    width: 700px; /* Ajustado para ocupar toda a largura do container pai */
     background-size: cover;
     background-position: center;
 }
