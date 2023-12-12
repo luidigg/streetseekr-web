@@ -109,6 +109,11 @@ const LeftBar = ({ scrollToTop, setContentToShow, currentCity }: LeftBarProps) =
     scrollToTop();
   };
 
+  const redirectToSupport = () => {
+    const supportUrl = 'http://localhost/seekr_php/sender.php';
+    window.open(supportUrl, '_blank');
+  };
+
   const handleLogout = async () => {
     try {
       await logoutUser();
@@ -179,7 +184,7 @@ const LeftBar = ({ scrollToTop, setContentToShow, currentCity }: LeftBarProps) =
           <span className="button-label">Meu Perfil</span>
         </button>
         <hr />
-        <button>
+        <button onClick={redirectToSupport}>
           <FontAwesomeIcon className="button-icon" icon={faCircleInfo} size="lg" />
           <span className="button-label">Suporte</span>
         </button>
