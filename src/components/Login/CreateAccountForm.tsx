@@ -8,8 +8,7 @@ import CheckIcon from '@mui/icons-material/Check';
 
 import { IconButton } from '@mui/material';
 import { createUser, isValidEmail } from '../../services/dataAcess/createA';
-import { useNavigate } from 'react-router-dom';
-import { PrivacyPoliticsLink, UseTermsLink } from './importantLinks';
+import { Link, useNavigate } from 'react-router-dom';
 import { faRotate } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
@@ -371,8 +370,8 @@ const CreateAccountPopup: React.FC<{ alternarComponente: () => void }> = ({ alte
                     </Button>
                     <p style={{ fontSize: '10px', color: 'orange', marginTop: '5px' }} className='terms'>
                         Ao criar uma conta, você concorda com nossos
-                        <a href={UseTermsLink} style={{ color: 'orange', textDecoration: 'underline', marginLeft: '4px' }}>Termos de uso</a> e
-                        <a href={PrivacyPoliticsLink} style={{ color: 'orange', textDecoration: 'underline', marginLeft: '4px' }}>Política de privacidade</a>
+                        <Link to='/use-terms' style={{ color: 'orange', textDecoration: 'underline', marginLeft: '4px' }}>Termos de uso </Link> e
+                        <Link to='/privacy-policy' style={{ color: 'orange', textDecoration: 'underline', marginLeft: '4px' }}>Política de privacidade </Link>
                     </p>
                 </form>
             </Paper>

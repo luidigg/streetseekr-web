@@ -1,0 +1,40 @@
+/* styles.css */
+
+.container {
+    margin-top: 20px;
+}
+
+.container .Typography {
+    margin-bottom: 16px;
+}
+
+.container h4 {
+    color: #ff7f50;
+    /* Cor laranja */
+}
+
+.container h5 {
+    color: #333;
+}
+
+.container p {
+    text-align: justify;
+    line-height: 1.6;
+}
+
+.container a:hover {
+    text-decoration: underline;
+}
+
+.container .privacy-policy {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+}
+
+.container .update-info {
+    font-size: 14px;
+    color: #777;
+}
+
+/* Adicione mais estilos conforme necessário */

@@ -35,15 +35,6 @@ const PostModel: React.FC<PostProps> = ({ postid, username, userpicUrl, text, ty
   const [postLikes, setPostLikes] = React.useState(likes);
   const [isLiked, setIsLiked] = React.useState(false);
 
-  const [contextMenuVisible, setContextMenuVisible] = React.useState(false);
-  const [contextMenuPosition, setContextMenuPosition] = React.useState({ top: 0, left: 0 });
-
-  const showContextMenu = (e: React.MouseEvent) => {
-    e.preventDefault();
-    setContextMenuVisible(true);
-    setContextMenuPosition({ top: e.clientY, left: e.clientX });
-  };
-
   const handleLike = async () => {
     try {
       const postDocRef = doc(db, 'posts', postid);
@@ -60,22 +51,11 @@ const PostModel: React.FC<PostProps> = ({ postid, username, userpicUrl, text, ty
     }
   };
 
-  const hideContextMenu = () => {
-    setContextMenuVisible(false);
-  };
-
-  React.useEffect(() => {
-    window.addEventListener('click', hideContextMenu);
-    return () => {
-      window.removeEventListener('click', hideContextMenu);
-    };
-  }, []);
-
 
   if (type === 'text') {
     // Renderizar post de texto curto
     return (
-      <div className='post' onContextMenu={showContextMenu} onMouseLeave={hideContextMenu}>
+      <div className='post'>
         <div className='post-header'>
           <div className='profile-pic-post-object'>
             <img src={userpicUrl} onClick={onProfileClick} className='profile-pic-post' alt='Profile Pic' /></div>
@@ -97,17 +77,12 @@ const PostModel: React.FC<PostProps> = ({ postid, username, userpicUrl, text, ty
             <FontAwesomeIcon icon={faPaperPlane} size="lg" style={{ color: "#ff9820" }} /> Enviar mensagem
           </button>
         </div>
-
-        <div className='context-menu' style={{ display: contextMenuVisible ? 'block' : 'none', top: contextMenuPosition.top, left: contextMenuPosition.left }}>
-          <p>POST-ID: {postid}</p>
-        </div>
-
       </div>
     );
   } else if (type === 'photo') {
     // Renderizar post com foto e descrição
     return (
-      <div className='post' onContextMenu={showContextMenu} onMouseLeave={hideContextMenu}>
+      <div className='post'>
         <div className='post-header'>
           <div className='profile-pic-post-object'>
             <img src={userpicUrl} onClick={onProfileClick} className='profile-pic-post' alt='Profile Pic' /></div>
@@ -130,18 +105,13 @@ const PostModel: React.FC<PostProps> = ({ postid, username, userpicUrl, text, ty
             <FontAwesomeIcon icon={faPaperPlane} size="lg" style={{ color: "#ff9820" }} /> Enviar mensagem
           </button>
         </div>
-
-        <div className='context-menu' style={{ display: contextMenuVisible ? 'block' : 'none', top: contextMenuPosition.top, left: contextMenuPosition.left }}>
-          <p>POST-ID: {postid}</p>
-        </div>
-
       </div>
     );
   }
   else if (type === 'checkin') {
     // Renderizar post de check-in
     return (
-      <div className='post' onContextMenu={showContextMenu} onMouseLeave={hideContextMenu}>
+      <div className='post'>
         <div className='post-header'>
           <div className='profile-pic-post-object'>
             <img src={userpicUrl} onClick={onProfileClick} className='profile-pic-post' alt='Profile Pic' /></div>
@@ -170,9 +140,6 @@ const PostModel: React.FC<PostProps> = ({ postid, username, userpicUrl, text, ty
           <button className='message-button'>
             <FontAwesomeIcon icon={faPaperPlane} size="lg" style={{ color: "#ff9820" }} /> Enviar mensagem
           </button>
-        </div>
-        <div className='context-menu' style={{ display: contextMenuVisible ? 'block' : 'none', top: contextMenuPosition.top, left: contextMenuPosition.left }}>
-          <p>POST-ID: {postid}</p>
         </div>
       </div>
     );

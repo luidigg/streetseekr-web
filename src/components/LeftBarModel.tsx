@@ -34,7 +34,7 @@ const LeftBar = ({ scrollToTop, setContentToShow, currentCity }: LeftBarProps) =
     rain: 'https://images.unsplash.com/photo-1600276871076-49d461d70795?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTF8fHdhdGVyZHJvcHxlbnwwfDB8MHx8fDI%3D&w=1000&q=80',
     snow: 'https://st2.depositphotos.com/11451426/42848/i/450/depositphotos_428481276-stock-photo-beautiful-closeup-winter-window-pane.jpg',
     storm: 'https://preview.redd.it/1omj7u5914c31.jpg?auto=webp&s=f93816e1a482edeadc08f62646bd3e4ec4aa1f53',
-    clouds: 'https://s2-g1.glbimg.com/RbgRFjmoKbSW799wof3SOGjmXQ8=/0x0:3500x2333/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2019/v/D/3o8cwTSMiEdGDIh2tvAQ/oft20190804008.jpg'
+    clouds: 'https://ch24.pl/wp-content/uploads/2015/10/langeeurope_wawa_skyline.jpg'
   };
 
   ///////
@@ -148,6 +148,8 @@ const LeftBar = ({ scrollToTop, setContentToShow, currentCity }: LeftBarProps) =
       weatherCondition = 'storm';
     }
 
+    console.log('?' + weatherType);
+
     return weatherImages[weatherCondition] || defaultImage;
   };
 
@@ -156,8 +158,8 @@ const LeftBar = ({ scrollToTop, setContentToShow, currentCity }: LeftBarProps) =
       <div className='climate-carousel' style={{ backgroundImage: `url(${getWeatherImage(weatherData?.weather || defaultImage)})` }}>
         <div className='weather-item'>
           <div className='weather-info'>
-            <span className='weather-temperature'>{weatherData?.temperature}°C</span>
-            <span className='weather-city'>{weatherData?.city}</span>
+            <span className='weather-temperature'>{weatherData?.temperature || '??? '}°C</span>
+            <span className='weather-city'>{weatherData?.city || 'Localização não especificada no perfil'}</span>
           </div>
         </div>
       </div>
