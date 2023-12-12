@@ -1,7 +1,7 @@
 .left-bar {
     background-color: #121212;
     padding: 20px;
-    width: 400px;
+    width: 350px;
     height: calc(100vh - 94px);
     display: flex;
     flex-direction: column;
