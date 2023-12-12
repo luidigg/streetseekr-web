@@ -46,16 +46,12 @@ const PostModel: React.FC<PostProps> = ({ postid, username, userpicUrl, text, ty
 
   const handleLike = async () => {
     try {
-      // Atualizar 'likes' no documento do post
       const postDocRef = doc(db, 'posts', postid);
 
-      // Alterna o estado de curtida
       setIsLiked((prevIsLiked) => !prevIsLiked);
 
-      // Atualiza o contador de curtidas com base no estado atual
       setPostLikes((prevLikesCount) => (isLiked ? prevLikesCount - 1 : prevLikesCount + 1));
 
-      // Atualiza o campo 'likes' no documento do post no Firestore
       await updateDoc(postDocRef, {
         likes: isLiked ? increment(-1) : increment(1),
       });

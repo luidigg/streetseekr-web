@@ -317,6 +317,7 @@ const EditProfilePopup: React.FC<EditProfilePopupProps> = ({ userUID, togglePopu
                             onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                         />
                     </div>
+                    <p style={{ fontSize: '10.5px', textAlign: 'center', }}>Recomendamos o formato "[Nome da Cidade] , [Sigla do País]" para sua localização.</p>
                     <TextField
                         label="Bio"
                         variant="filled"

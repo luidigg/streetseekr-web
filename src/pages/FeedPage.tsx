@@ -196,7 +196,7 @@ const FeedPage: React.FC = () => {
       <Navbar />
       <div className='main-container'>
         <div className='left-bar-div'>
-          <LeftBar scrollToTop={scrollToTop} setContentToShow={setContentToShow} />
+          <LeftBar scrollToTop={scrollToTop} setContentToShow={setContentToShow} currentCity={userData?.location} />
         </div>
         <div className='feed-container'>
           {contentToShow === 'profile' && currentUser && (

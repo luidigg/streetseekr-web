@@ -8,6 +8,8 @@ import CloseIcon from '@mui/icons-material/Close';
 import { Input } from '@mui/material';
 
 import '../../assets/styles/PopupStyles.css';
+import { db } from '../../firebase';
+import { collection, query, where, getDocs } from 'firebase/firestore';
 
 const overlayStyle: React.CSSProperties = {
     position: 'fixed',
@@ -54,7 +56,7 @@ const inputStyle: React.CSSProperties = {
 
 const searchResultStyle: React.CSSProperties = {
     height: '100%',
-    width:'100%',
+    width: '100%',
     overflowY: 'auto',
     marginTop: '5px',
     paddingTop: '0',
@@ -70,9 +72,10 @@ const resultStyle: React.CSSProperties = {
 
 type SearchPopupProps = {
     togglePopup: () => void;
+    setContentToShow: (content: string) => void;
 };
 
-const SearchPopup: React.FC<SearchPopupProps> = ({ togglePopup }) => {
+const SearchPopup: React.FC<SearchPopupProps> = ({ togglePopup, setContentToShow }) => {
     const [searchQuery, setSearchQuery] = useState<string>('');
     const [searchResults, setSearchResults] = useState<any[]>([]); // Você deve definir o tipo dos resultados da pesquisa com base na sua fonte de dados.
 
@@ -81,26 +84,33 @@ const SearchPopup: React.FC<SearchPopupProps> = ({ togglePopup }) => {
         setSearchQuery(query);
     };
 
+    const handleResultClick = (uid: string) => {
+        setContentToShow('strangeProfile');
+        window.history.pushState(null, '', `/user/${uid}`);
+        togglePopup();
+    };
+
     useEffect(() => {
-        // Simulação de resultados fictícios após 1 segundo (você pode ajustar o tempo)
-        const simulatedResults = [
-            { name: 'Usuário 1', username: '@user1' },
-            { name: 'Usuário 2', username: '@user2' },
-            { name: 'Usuário 3', username: '@user3' },
-            { name: 'Usuário 3', username: '@user3' },
-            { name: 'Usuário 3', username: '@user3' },
-            { name: 'Usuário 3', username: '@user3' },
-            { name: 'Usuário 3', username: '@user3' },
-            { name: 'Usuário 3', username: '@user3' },
-            { name: 'Usuário 3', username: '@user3' },
-        ];
+        const usersRef = collection(db, 'users');
 
         if (searchQuery) {
-            setSearchResults(simulatedResults);
+            const nameQuery = query(usersRef, where('name', '>=', searchQuery.toLowerCase()), where('name', '<=', searchQuery.toLowerCase() + '\uf8ff'));
+            const emailQuery = query(usersRef, where('email', '>=', searchQuery.toLowerCase()), where('email', '<=', searchQuery.toLowerCase() + '\uf8ff'));
+
+            Promise.all([getDocs(nameQuery), getDocs(emailQuery)])
+                .then(([nameSnapshot, emailSnapshot]) => {
+                    const usersByName = nameSnapshot.docs.map((doc) => ({ ...doc.data(), docId: doc.id }));
+                    const usersByEmail = emailSnapshot.docs.map((doc) => ({ ...doc.data(), docId: doc.id }));
+                    setSearchResults([...usersByName, ...usersByEmail]);
+                })
+                .catch((error) => {
+                    console.error('Erro ao buscar usuários:', error);
+                });
         } else {
             setSearchResults([]);
         }
     }, [searchQuery]);
+
 
     return (
         <div style={overlayStyle}>
@@ -120,8 +130,8 @@ const SearchPopup: React.FC<SearchPopupProps> = ({ togglePopup }) => {
                 />
                 <List sx={searchResultStyle}>
                     {searchResults.map((result, index) => (
-                        <ListItem sx={resultStyle} key={index}>
-                            <ListItemText primary={result.name} secondary={result.username} />
+                        <ListItem sx={resultStyle} key={index} onClick={() => handleResultClick(result.docId)}>
+                            <ListItemText primary={result.name} secondary={result.email} />
                         </ListItem>
                     ))}
                 </List>
